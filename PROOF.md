@@ -36,7 +36,7 @@ Lean: `centred`. So the average of $`S`$ is always the middle of the chain. For 
 
 > **Corollary 2.** Conjecture 7.3 is true if $`|S| \le 2`$ or $`|S| \ge n - 2`$, and it is true for all $`n \le 6`$.
 
-Lean: `reversal_of_card_le_two`, `conjecture73_of_le_six`. The case $`|S| \ge n - 2`$ is only in this text.
+Lean: `reversal_of_card_le_two`, `conjecture73_of_le_six`. For $`|S| \ge n - 2`$: `reversal_of_card_ge`.
 
 > **Theorem 3 (counterexample).** Conjecture 7.3 is false for $`n = 7`$. Take
 >
@@ -56,9 +56,9 @@ Lean: `reversal_of_card_le_two`, `conjecture73_of_le_six`. The case $`|S| \ge n 
 >
 > and $`F`$ is labelled by $`S = \{1, 5, 6\}`$, which is not symmetric.
 
-Lean: `isLabelledFactor_seven`, `not_conjecture73_seven`. Here all $`a_i`$ are real and all $`c_k`$ are positive, so $`A + wB`$ with $`w > 0`$ is an ordinary real Jacobi matrix. The conjecture therefore fails on the real Jacobi locus too, not only over the complex numbers.
+Lean: `isLabelledFactor_seven`, `not_conjecture73_seven`, `F7_irreducible`, `G7_irreducible`. Here all $`a_i`$ are real and all $`c_k`$ are positive, so $`A + wB`$ with $`w > 0`$ is an ordinary real Jacobi matrix. The conjecture therefore fails on the real Jacobi locus too, not only over the complex numbers.
 
-Together, $`n = 7`$ is the first length at which the conjecture fails.
+Together, $`n = 7`$ is the first length at which the conjecture fails. Section 8 shows that it fails for $`n = 8`$ too.
 
 ## 3. Proof of Theorem 1
 
@@ -159,6 +159,8 @@ and both sides are equal to
 ```
 
 $`\blacksquare`$
+
+**The factors are irreducible.** Both factors are irreducible over $`\mathbb{C}`$. A monic factor of $`F`$ or $`G`$ also has a label, and by Theorem 1 this label is centred. No proper nonempty subset of $`\{1,5,6\}`$ has average 4, so $`F`$ is irreducible. The only such subsets of $`\{2,3,4,7\}`$ are $`\{4\}`$ and its complement $`\{2,3,7\}`$, so a proper factorization of $`G`$ would contain a factor $`\lambda + p(w)`$ with $`p(0) = 5`$. Then $`G(-p(w), w) = 0`$. If $`p`$ had degree $`m \ge 2`$, the term $`p^4`$ of degree $`4m`$ could not cancel. If $`p = uw + 5`$, the coefficient of $`w`$ gives $`u = 0`$, but $`G(-5, w) = 14875\,w^2 + 2220\,w^4 \ne 0`$.
 
 **Consistency with Theorem 1 and with the real case.** We have $`1 + 5 + 6 = 12 = 3 \cdot 8/2`$. On the real Jacobi locus, Proposition 6.7 of the paper says that the ranks of the $`a_i`$, $`i \in S`$, in decreasing order are symmetric. Here the ranks of $`a_1, a_5, a_6`$ are $`4, 6, 2`$. So this condition holds, and the positions are still not symmetric.
 
@@ -262,8 +264,66 @@ So one state alone can be concentrated near one end as strongly as we like, with
 
 The loops need complex $`w`$, that is, a chain with gain and loss. For real $`w`$ the levels never meet.
 
-## 8. What is left open
+## 8. Chains of length 8
 
-- **Is every centred set a label?** For $`n = 7`$ the answer is yes. For $`n = 8`$ Theorem 1 leaves, up to complements, the seven symmetric cases listed in Remark 7.7 of the paper and one more: $`\{1,4,6,7\}`$ with complement $`\{2,3,5,8\}`$. We do not know if it occurs.
-- We do not show that the conjecture fails for every $`n \ge 7`$.
+For $`n = 8`$ the set $`\{1,4,6,7\}`$ has the right average and is not symmetric. If the chain is reversed, its complement $`\{2,3,5,8\}`$ becomes the same set. This suggests a chain with $`a_{9-i} = -a_i`$ and $`c_{8-k} = c_k`$. For such a chain $`\chi_8(-\lambda, w) = \chi_8(\lambda, w)`$, and if $`F(\lambda, w)`$ has the label $`\{1,4,6,7\}`$, then $`F(-\lambda, w)`$ has the label $`\{2,3,5,8\}`$.
+
+> **Theorem 6.** Conjecture 7.3 is false for $`n = 8`$. Let $`t`$ be a root of $`t^8 - 3t^7 + 4t^6 - t^5 - 2t^4 + 2t^3 + t^2 - t + 1`$ and put
+>
+> ```math
+> \beta = t^7 - 2t^6 + t^5 + 3t^4 - 3t^3 + 2t + 1, \qquad \gamma = \beta + t - 1,
+> ```
+>
+> ```math
+> c_1 = -3t^7 + 4t^6 - 5t^4 - 5t^3 + 7t^2 - 2t - 3, \quad c_2 = 8(t^3 - t^2 + 1), \quad c_3 = c_1 + 8t^3 - 8t^2.
+> ```
+>
+> The chain
+>
+> ```math
+> a = (1,\, t,\, \beta,\, \gamma,\, -\gamma,\, -\beta,\, -t,\, -1), \qquad c = (c_1, c_2, c_3, 32, c_3, c_2, c_1)
+> ```
+>
+> has distinct $`a_i`$ and nonzero $`c_k`$, and $`\chi_8(\lambda, w) = F(\lambda, w)\,F(-\lambda, w)`$ with
+>
+> ```math
+> F = (\lambda + 1)(\lambda + \gamma)(\lambda - \beta)(\lambda - t) + w^2(p\lambda^2 + q\lambda + r) + s\,w^4,
+> ```
+>
+> ```math
+> \begin{aligned}
+> p &= 2(3t^7 - 4t^6 + 5t^4 - 3t^3 + t^2 + 2t - 9), \\
+> q &= 8(3t^7 - 8t^6 + 9t^5 + 2t^4 - 10t^3 + 6t^2 + 8t - 6), \\
+> r &= 2(5t^7 - 12t^6 + 8t^5 + 15t^4 - 17t^3 - t^2 + 18t - 3), \\
+> s &= 9t^7 - 44t^6 + 48t^5 + 7t^4 - 17t^3 - 21t^2 + 6t + 1.
+> \end{aligned}
+> ```
+>
+> The labels of $`F(\lambda, w)`$ and $`F(-\lambda, w)`$ are $`\{1,4,6,7\}`$ and $`\{2,3,5,8\}`$. Both factors are irreducible.
+
+*Proof.* The recurrence for $`P_k`$ gives $`\chi_8`$ as a polynomial in $`\lambda`$, $`w^2`$ and $`t`$. The difference $`\chi_8(\lambda, w) - F(\lambda, w)F(-\lambda, w)`$ is a multiple of the polynomial of $`t`$. The differences $`a_i - a_j`$ and the numbers $`c_k`$ are not zero, because these polynomials in $`t`$ have no common root with the polynomial of $`t`$. For $`w = 0`$ we get $`F(\lambda, 0) = (\lambda + a_1)(\lambda + a_4)(\lambda + a_6)(\lambda + a_7)`$. The factors are irreducible, because $`\{1,4,6,7\}`$ and $`\{2,3,5,8\}`$ have no proper nonempty subset with average $`9/2`$. $`\blacksquare`$
+
+Lean: `exists_label_eight`, `exists_irreducible_eight`, `not_conjecture73_eight`.
+
+The polynomial of $`t`$ has no real root, so this chain is not real. Up to complements $`\{1,4,6,7\}`$ is the only centred set for $`n = 8`$ that is not symmetric, and all symmetric sets are labels by Corollary 6.6 of the paper. So for $`n = 8`$, as for $`n = 7`$, every centred set is a label. With positive $`c_k`$ this can be checked by computer.
+
+> **Proposition 7 (computer-assisted).** Let $`n \le 8`$. A set $`S`$ of sites is the label of a factor for some real chain with all $`c_k > 0`$ if and only if $`S`$ is empty or its average is $`(n+1)/2`$.
+
+*Proof.* One direction is Theorem 1. For the other one, the empty set and the whole chain are the labels of 1 and of $`\chi_n`$. Of the other sets it is enough to treat one of each complementary pair, which leaves 25 sets. For each of them we fix some of the numbers $`a_i`$, $`c_k`$ and of the coefficients of the two factors at rational values. The equations $`\chi_n = FG`$ are then a square system for the other numbers. The Krawczyk test in ball arithmetic proves that it has a solution near a given point, and that at this solution the $`a_i`$ are distinct and all $`c_k`$ are positive. The script is [numerics/centred_sets.py](numerics/centred_sets.py). $`\blacksquare`$
+
+This proposition is not part of the Lean proof. For example, for $`\{1,4,6,7\}`$ there is such a chain with $`a_1 = 18`$, $`a_4 = -14`$, $`a_5 = -8`$, $`c_1 = 340`$, $`c_3 = 270`$, $`c_5 = 180`$, $`c_6 = 135`$ and
+
+```math
+\begin{aligned}
+&a_2 \approx 5.349271, \quad a_3 \approx -3.662850, \quad a_6 \approx 8.908353, \quad a_7 \approx -10.556874, \quad a_8 \approx 3.126038, \\
+&c_2 \approx 329.919045, \quad c_4 \approx 23.337286, \quad c_7 \approx 102.794447.
+\end{aligned}
+```
+
+The test also shows that the system is nonsingular at the solution. So near this chain the real chains with the label $`\{1,4,6,7\}`$ form a family of dimension 7 in the space of dimension 15. Its codimension is $`8 = 4 \cdot 4/2`$, the number predicted by Conjecture 8.1 of the paper.
+
+## 9. What is left open
+
+- **Is every centred set a label?** For $`n \le 8`$ the answer is yes. We do not know the answer for $`n \ge 9`$.
+- We do not show that the conjecture fails for every $`n \ge 9`$.
 - Conjectures 7.6, 8.1 and 8.2 of the paper are not treated here.

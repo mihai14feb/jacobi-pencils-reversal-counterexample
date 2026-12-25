@@ -1,7 +1,7 @@
 /-
 Conjecture 7.3 (reversal invariance) of B. Shapiro, "Reducibility of spectral curves of finite Jacobi pencils",
 arXiv:2605.14817v2: the labels of the factors are always centred, the conjecture holds for chains of length at most 6,
-and it fails for length 7.
+and it fails for length 7 (and for length 8, see `Eight.lean`).
 -/
 import JacobiPencils.Infinity
 import Mathlib.Data.Finset.Powerset

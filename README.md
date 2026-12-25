@@ -2,16 +2,18 @@
 
 An answer to Conjecture 7.3 of Boris Shapiro, *Reducibility of spectral curves of finite Jacobi pencils*
 ([arXiv 2605.14817v2](https://arxiv.org/abs/2605.14817v2)), verified in Lean 4. The conjecture is true for chains of length at most 6
-and false for length 7. In its place there is a theorem for chains of every length.
+and false for lengths 7 and 8. In its place there is a theorem for chains of every length.
 
-**Paper:** [Labels of factors of finite Jacobi pencils](paper/jacobi-pencils-reversal-counterexample.pdf) (6 pages, Typst source in
+**Paper:** [Labels of factors of finite Jacobi pencils](paper/jacobi-pencils-reversal-counterexample.pdf) (7 pages, Typst source in
 `paper/src/`). The same proof in Markdown, with the names of the Lean theorems: [PROOF.md](PROOF.md).
-**Lean 4:** the statements and the final theorems are in [Main.lean](lean/JacobiPencils/Main.lean).
+**Lean 4:** the statements and the final theorems are in [Main.lean](lean/JacobiPencils/Main.lean),
+[Factors.lean](lean/JacobiPencils/Factors.lean) and [Eight.lean](lean/JacobiPencils/Eight.lean).
 
-**Status (2026-12-26).** All numbered results are formalized in Lean 4 without `sorry`, except one part of Corollary 2 that is marked
-below. The proofs use only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. They were also accepted by `nanoda`, a
-type checker written independently of Lean (55667 declarations, including the parts of Mathlib that are used). No human expert has
-reviewed them. A search of arXiv, Zenodo, GitHub and the web on 2026-12-26 found no earlier answer to the conjecture.
+**Status (2026-12-26).** Theorems 1, 3 and 6, Corollaries 2 and 4 and Proposition 5 are formalized in Lean 4 without `sorry`. The
+proofs use only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. All 493 definitions, theorems and auxiliary lemmas
+of the project were also accepted by `nanoda`, a type checker written independently of Lean (55948 declarations with the parts of
+Mathlib that are used). Proposition 7 is proved by a computation with ball arithmetic outside Lean. No human expert has reviewed the
+proofs. A search of arXiv, Zenodo, GitHub and the web on 2026-12-26 found no earlier answer to the conjecture.
 
 ## The question
 
@@ -28,8 +30,7 @@ chain. We call S the label of F. The conjecture says that S is symmetric: i is i
 **Theorem 1 (centring theorem).** The sum of the elements of S is always |S|(n + 1)/2. In other words, the average of a label is the
 middle of the chain.
 
-**Corollary 2.** The conjecture is true if |S| ≤ 2 or |S| ≥ n − 2, and it is true for all n ≤ 6. (The case |S| ≥ n − 2 for general n is
-proved only in the text.)
+**Corollary 2.** The conjecture is true if |S| ≤ 2 or |S| ≥ n − 2, and it is true for all n ≤ 6.
 
 **Theorem 3.** The conjecture is false for n = 7. With c_k = b_k², take
 
@@ -40,6 +41,13 @@ Then chi_7 has the factor
     F = lambda (lambda − 15)(lambda + 10) − 15 w² (3 lambda + 10),
 
 and S = {1, 5, 6}. All a_i are real and all c_k are positive, so this is an ordinary real Jacobi matrix for every w > 0.
+Both factors of chi_7 are irreducible.
+
+**Theorem 6.** The conjecture is false for n = 8. There is a chain with an irreducible factor whose label is {1, 4, 6, 7}. Its entries
+are integral polynomials in a root of t⁸ − 3t⁷ + 4t⁶ − t⁵ − 2t⁴ + 2t³ + t² − t + 1.
+
+**Proposition 7 (computer-assisted, not in Lean).** For n ≤ 8 a nonempty set S is the label of a factor of some real chain with all
+c_k > 0 if and only if its average is (n + 1)/2.
 
 ```lean
 def Conjecture73 (n : ℕ) : Prop :=
@@ -49,6 +57,7 @@ def Conjecture73 (n : ℕ) : Prop :=
 theorem centred (h : IsLabelledFactor a b n F S) : 2 * ∑ i ∈ S, i = S.card * (n + 1)
 theorem conjecture73_of_le_six (hn : n ≤ 6) : Conjecture73 n
 theorem not_conjecture73_seven : ¬ Conjecture73 7
+theorem not_conjecture73_eight : ¬ Conjecture73 8
 ```
 
 ## Energy levels
@@ -88,21 +97,23 @@ print(factor_list(q.subs(w, 0)))        # the seven factors lambda + a_i
    2(n − i) over i in S. The bounds fit only if the average of S is the middle of the chain.
 3. For n = 7 the set {1, 5, 6} has the right average, 4. A factor of degree 3 is linear in w², so its curve has a rational
    parametrization. On it the conditions on the chain can be solved one after the other, and each step is linear.
+4. For n = 8 the complement of {1, 4, 6, 7} is its mirror image. So one looks for a chain with a_{9−i} = −a_i and c_{8−k} = c_k, and for
+   a factorization chi_8 = F(lambda, w) F(−lambda, w).
 
 | Statement | Lean 4 |
 | --- | --- |
 | Theorem 1 | `centred` |
-| Corollary 2 | `reversal_of_card_le_two`, `conjecture73_of_le_six` |
-| Theorem 3 | `isLabelledFactor_seven`, `not_conjecture73_seven` |
+| Corollary 2 | `reversal_of_card_le_two`, `reversal_of_card_ge`, `conjecture73_of_le_six` |
+| Theorem 3 | `isLabelledFactor_seven`, `not_conjecture73_seven`, `F7_irreducible`, `G7_irreducible` |
+| Theorem 6 | `exists_label_eight`, `exists_irreducible_eight`, `not_conjecture73_eight` |
 | chi_n is the determinant | `chi_eq_det` |
 | Corollary 4 | `closedGroup_iff`, `closedGroup_centred`, `closedGroup_seven` |
 | Proposition 5 | `conserved_product`, `exists_eigenvector`, `eigenvector_unique` |
 
 ## What is left open
 
-- For n = 7 every set with average 4 is a label. We do not know if every centred set is a label for larger n. The first open case is
-  n = 8 and S = {1, 4, 6, 7}.
-- We do not show that the conjecture fails for every n ≥ 7.
+- For n ≤ 8 every centred set is a label. We do not know if this is true for n ≥ 9.
+- We do not show that the conjecture fails for every n ≥ 9.
 
 ## Building
 
@@ -113,8 +124,9 @@ lake build
 ```
 
 This needs [elan](https://github.com/leanprover/elan); the versions are Lean 4.35.0 and Mathlib v4.35.0. To see the axioms, add
-`#print axioms JacobiPencil.centred` to a file that imports `JacobiPencils`. The scripts in `numerics/` need NumPy, SymPy, mpmath and
-Matplotlib. They are not part of the proof.
+`#print axioms JacobiPencil.centred` to a file that imports `JacobiPencils`. `python numerics/centred_sets.py` checks
+Proposition 7 and needs python-flint. The other scripts in `numerics/` need NumPy, SciPy, SymPy, mpmath and Matplotlib and are not part
+of any proof.
 
 The mathematics and the code were developed with AI assistance. The repository is licensed under the [Apache License 2.0](LICENSE).
 Corrections are welcome as issues.

@@ -25,7 +25,7 @@
 #v(0.6em)
 #block(inset: (x: 1.1cm))[
   #set text(size: 9.8pt)
-  *Abstract.* Let #mi(`A`) be a diagonal matrix with distinct entries and #mi(`B`) a tridiagonal matrix with zero diagonal and nonzero entries next to it. A factor of #mi(`\det(\lambda I + A + wB)`) selects at #mi(`w = 0`) a set #mi(`S`) of positions in the chain #mi(`1, \dots, n`). Shapiro conjectured that #mi(`S`) is always invariant under the reversal #mi(`i \mapsto n + 1 - i`). We show that the average of #mi(`S`) is always #mi(`(n+1)/2`). This proves the conjecture for sets with at most two elements and for all #mi(`n \le 6`). For #mi(`n = 7`) the conjecture is false. We give a real counterexample with small integer entries, for which #mi(`S = \{1, 5, 6\}`). For the energy levels of the chain this means that every group of levels that is closed under analytic continuation in #mi(`w`) is centred. The product of the end-to-end amplitude ratios of its eigenvectors does not depend on #mi(`w`). The results are verified in Lean 4.
+  *Abstract.* Let #mi(`A`) be a diagonal matrix with distinct entries and #mi(`B`) a tridiagonal matrix with zero diagonal and nonzero entries next to it. A factor of #mi(`\det(\lambda I + A + wB)`) selects at #mi(`w = 0`) a set #mi(`S`) of positions in the chain #mi(`1, \dots, n`). Shapiro conjectured that #mi(`S`) is always invariant under the reversal #mi(`i \mapsto n + 1 - i`). We show that the average of #mi(`S`) is always #mi(`(n+1)/2`). This proves the conjecture for sets with at most two elements and for all #mi(`n \le 6`). For #mi(`n = 7`) the conjecture is false. We give a real counterexample with small integer entries, for which #mi(`S = \{1, 5, 6\}`). For #mi(`n = 8`) it is false too, with #mi(`S = \{1, 4, 6, 7\}`). For #mi(`n \le 8`) every nonempty set with the average #mi(`(n+1)/2`) occurs. For the energy levels of the chain the theorem means that every group of levels that is closed under analytic continuation in #mi(`w`) is centred. The product of the end-to-end amplitude ratios of its eigenvectors does not depend on #mi(`w`). The results are verified in Lean 4, except the statement about all #mi(`n \le 8`), which uses a computation with ball arithmetic.
 
   *Keywords.* Jacobi matrices, matrix pencils, spectral curves, reducibility, resultants, formal verification in Lean 4.
 ]
@@ -94,6 +94,8 @@ Both #mi(`P_7`) and #mi(`FG`) are equal to
 &\quad + w^2\,(-168\lambda^5 + 1180\lambda^4 + 68800\lambda^3 - 291000\lambda^2 - 5490000\lambda - 5400000) \\
 &\quad + w^4\,(7755\lambda^3 - 30900\lambda^2 - 1459500\lambda - 3330000) + w^6\,(-99900\lambda - 333000).
 \end{aligned}`)]
+
+Both factors are irreducible over #mi(`\mathbb{C}`). A monic factor of #mi(`F`) or #mi(`G`) also has a label, and by Theorem 1 this label is centred. No proper nonempty subset of #mi(`\{1,5,6\}`) has average 4, so #mi(`F`) is irreducible. The only such subsets of #mi(`\{2,3,4,7\}`) are #mi(`\{4\}`) and its complement #mi(`\{2,3,7\}`), so a proper factorization of #mi(`G`) would contain a factor #mi(`\lambda + p(w)`) with #mi(`p(0) = 5`). Then #mi(`G(-p(w), w) = 0`). If #mi(`p`) had degree #mi(`m \ge 2`), the term #mi(`p^4`) of degree #mi(`4m`) could not cancel. If #mi(`p = uw + 5`), the coefficient of #mi(`w`) gives #mi(`u = 0`), but #mi(`G(-5, w) = 14875\,w^2 + 2220\,w^4 \ne 0`).
 
 The example agrees with Theorem 1, since #mi(`1 + 5 + 6 = 12 = 3 \cdot 8/2`). For real Jacobi matrices, Proposition 6.7 of @shapiro says that the ranks of the numbers #mi(`a_i`), #mi(`i \in S`), in decreasing order form a symmetric set. Here the ranks of #mi(`a_1, a_5, a_6`) are #mi(`4, 6, 2`). So the ranks are symmetric and the positions are not.
 
@@ -181,6 +183,40 @@ The loops need complex #mi(`w`), that is, a chain with gain and loss. For real #
 
 #figure(image("levels_en.png", width: 62%), caption: [The chain of Theorem 3 for real #mi(`w`). Top: the levels, numbered by the site they start from. Bottom: the ratio #mi(`\lvert v_7/v_1 \rvert`) for each state (thin lines) and its product over each closed group (thick lines).])
 
+= Chains of length 8
+
+For #mi(`n = 8`) the set #mi(`\{1,4,6,7\}`) has the right average and is not symmetric. If the chain is reversed, its complement #mi(`\{2,3,5,8\}`) becomes the same set. This suggests a chain with #mi(`a_{9-i} = -a_i`) and #mi(`c_{8-k} = c_k`). For such a chain #mi(`\chi_8(-\lambda, w) = \chi_8(\lambda, w)`), and if #mi(`F(\lambda, w)`) has the label #mi(`\{1,4,6,7\}`), then #mi(`F(-\lambda, w)`) has the label #mi(`\{2,3,5,8\}`).
+
+#stmt("Theorem 6")[Conjecture 7.3 is false for #mi(`n = 8`). Let #mi(`t`) be a root of #mi(`t^8 - 3t^7 + 4t^6 - t^5 - 2t^4 + 2t^3 + t^2 - t + 1`) and put
+#mitex(`\beta = t^7 - 2t^6 + t^5 + 3t^4 - 3t^3 + 2t + 1, \qquad \gamma = \beta + t - 1,`)
+#mitex(`c_1 = -3t^7 + 4t^6 - 5t^4 - 5t^3 + 7t^2 - 2t - 3, \quad c_2 = 8(t^3 - t^2 + 1), \quad c_3 = c_1 + 8t^3 - 8t^2.`)
+The chain
+#mitex(`a = (1,\, t,\, \beta,\, \gamma,\, -\gamma,\, -\beta,\, -t,\, -1), \qquad c = (c_1, c_2, c_3, 32, c_3, c_2, c_1)`)
+has distinct #mi(`a_i`) and nonzero #mi(`c_k`), and #mi(`\chi_8(\lambda, w) = F(\lambda, w)\,F(-\lambda, w)`) with
+#mitex(`F = (\lambda + 1)(\lambda + \gamma)(\lambda - \beta)(\lambda - t) + w^2(p\lambda^2 + q\lambda + r) + s\,w^4,`)
+#mitex(`\begin{aligned}
+p &= 2(3t^7 - 4t^6 + 5t^4 - 3t^3 + t^2 + 2t - 9), \\
+q &= 8(3t^7 - 8t^6 + 9t^5 + 2t^4 - 10t^3 + 6t^2 + 8t - 6), \\
+r &= 2(5t^7 - 12t^6 + 8t^5 + 15t^4 - 17t^3 - t^2 + 18t - 3), \\
+s &= 9t^7 - 44t^6 + 48t^5 + 7t^4 - 17t^3 - 21t^2 + 6t + 1.
+\end{aligned}`)
+The labels of #mi(`F(\lambda, w)`) and #mi(`F(-\lambda, w)`) are #mi(`\{1,4,6,7\}`) and #mi(`\{2,3,5,8\}`). Both factors are irreducible.]
+
+#proof("Proof")[The recurrence for #mi(`P_k`) gives #mi(`\chi_8`) as a polynomial in #mi(`\lambda`), #mi(`w^2`) and #mi(`t`). The difference #mi(`\chi_8(\lambda, w) - F(\lambda, w)F(-\lambda, w)`) is a multiple of the polynomial of #mi(`t`). The differences #mi(`a_i - a_j`) and the numbers #mi(`c_k`) are not zero, because these polynomials in #mi(`t`) have no common root with the polynomial of #mi(`t`). For #mi(`w = 0`) we get #mi(`F(\lambda, 0) = (\lambda + a_1)(\lambda + a_4)(\lambda + a_6)(\lambda + a_7)`). The factors are irreducible, because #mi(`\{1,4,6,7\}`) and #mi(`\{2,3,5,8\}`) have no proper nonempty subset with average #mi(`9/2`).]
+
+The polynomial of #mi(`t`) has no real root, so this chain is not real. Up to complements #mi(`\{1,4,6,7\}`) is the only centred set for #mi(`n = 8`) that is not symmetric, and all symmetric sets are labels by @shapiro[Corollary 6.6]. So for #mi(`n = 8`), as for #mi(`n = 7`), every centred set is a label. With positive #mi(`c_k`) this can be checked by computer.
+
+#stmt("Proposition 7 (computer-assisted)")[Let #mi(`n \le 8`). A set #mi(`S`) of sites is the label of a factor for some real chain with all #mi(`c_k > 0`) if and only if #mi(`S`) is empty or its average is #mi(`(n+1)/2`).]
+
+#proof("Proof")[One direction is Theorem 1. For the other one, the empty set and the whole chain are the labels of 1 and of #mi(`\chi_n`). Of the other sets it is enough to treat one of each complementary pair, which leaves 25 sets. For each of them we fix some of the numbers #mi(`a_i`), #mi(`c_k`) and of the coefficients of the two factors at rational values. The equations #mi(`\chi_n = FG`) are then a square system for the other numbers. The Krawczyk test in ball arithmetic proves that it has a solution near a given point, and that at this solution the #mi(`a_i`) are distinct and all #mi(`c_k`) are positive. The script is `numerics/centred_sets.py` in the repository.]
+
+For example, for #mi(`\{1,4,6,7\}`) there is such a chain with #mi(`a_1 = 18`), #mi(`a_4 = -14`), #mi(`a_5 = -8`), #mi(`c_1 = 340`), #mi(`c_3 = 270`), #mi(`c_5 = 180`), #mi(`c_6 = 135`) and
+#mitex(`\begin{aligned}
+&a_2 \approx 5.349271, \quad a_3 \approx -3.662850, \quad a_6 \approx 8.908353, \quad a_7 \approx -10.556874, \quad a_8 \approx 3.126038, \\
+&c_2 \approx 329.919045, \quad c_4 \approx 23.337286, \quad c_7 \approx 102.794447.
+\end{aligned}`)
+The test also shows that the system is nonsingular at the solution. So near this chain the real chains with the label #mi(`\{1,4,6,7\}`) form a family of dimension 7 in the space of dimension 15. Its codimension is #mi(`8 = 4 \cdot 4/2`), the number predicted by Conjecture 8.1 of @shapiro.
+
 #pagebreak(weak: true)
 = Formal verification
 
@@ -205,10 +241,11 @@ def Conjecture73 (n : ℕ) : Prop :=
 theorem centred (h : IsLabelledFactor a b n F S) : 2 * ∑ i ∈ S, i = S.card * (n + 1)
 theorem conjecture73_of_le_six (hn : n ≤ 6) : Conjecture73 n
 theorem not_conjecture73_seven : ¬ Conjecture73 7
+theorem not_conjecture73_eight : ¬ Conjecture73 8
 ```
 ]
 
-In `ℂ[X][X]` the outer variable is #mi(`\lambda`) and the inner one is #mi(`w`). The polynomial `chi a b n` is defined by the recurrence, and `chi_eq_det` shows that it is the determinant #mi(`\chi_n`). The proofs use only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. They were also accepted by `nanoda`, a type checker that is independent of Lean.
+In `ℂ[X][X]` the outer variable is #mi(`\lambda`) and the inner one is #mi(`w`). The polynomial `chi a b n` is defined by the recurrence, and `chi_eq_det` shows that it is the determinant #mi(`\chi_n`). The proofs use only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. All 493 definitions, theorems and auxiliary lemmas of the project were also accepted by `nanoda`, a type checker that is independent of Lean.
 
 #block(width: 100%)[#set par(justify: false)
 #set text(size: 9.4pt)
@@ -217,20 +254,21 @@ In `ℂ[X][X]` the outer variable is #mi(`\lambda`) and the inner one is #mi(`w`
   [*In this note*], [*In Lean* (namespace `JacobiPencil`)],
   table.hline(stroke: 0.4pt),
   [Theorem 1], [`centred`],
-  [Corollary 2], [`reversal_of_card_le_two`, `conjecture73_of_le_six`],
-  [Theorem 3], [`isLabelledFactor_seven`, `not_conjecture73_seven`],
+  [Corollary 2], [`reversal_of_card_le_two`, `reversal_of_card_ge`, `conjecture73_of_le_six`],
+  [Theorem 3], [`not_conjecture73_seven`, `F7_irreducible`, `G7_irreducible`],
   [Identities (1), (2), (4), Step 2], [`K_split`, `K_mul_K`, `natDegree_resultant_le`, `resultants_at_zero`],
   [Corollary 4], [`closedGroup_iff`, `closedGroup_centred`, `closedGroup_seven`],
   [Proposition 5], [`conserved_product`, `exists_eigenvector`, `eigenvector_unique`],
+  [Theorem 6], [`exists_irreducible_eight`, `not_conjecture73_eight`],
   table.hline(stroke: 0.7pt)))]
 
-The formal proof of (4) replaces the growth for #mi(`w \to \infty`) by an algebraic argument with #mi(`1/w`). Three parts of this note are not formalized: the case #mi(`\lvert S \rvert \ge n - 2`) of Corollary 2 for general #mi(`n`), the family in Section 5, and the numerical list of exchanges in Section 6.
+The formal proof of (4) replaces the growth for #mi(`w \to \infty`) by an algebraic argument with #mi(`1/w`). Three parts of this note are not formalized: the family in Section 5, the numerical list of exchanges in Section 6, and Proposition 7.
 
 
 = Remarks
 
-+ We do not know if every set with the right average is a label. For #mi(`n = 8`) Theorem 1 leaves, up to complements, the seven symmetric cases listed in @shapiro[Remark 7.7] and one more, #mi(`\{1, 4, 6, 7\}`) with the complement #mi(`\{2, 3, 5, 8\}`).
-+ We do not show that the conjecture fails for every #mi(`n \ge 7`). Conjectures 7.6, 8.1 and 8.2 of @shapiro are not treated here.
++ We do not know if every set with the average #mi(`(n+1)/2`) is a label when #mi(`n \ge 9`).
++ We do not show that the conjecture fails for every #mi(`n \ge 9`). Conjectures 7.6, 8.1 and 8.2 of @shapiro are not treated here.
 + M. Faust @faust proves another conjecture from the first version of @shapiro: for #mi(`n \ge 4`) the reducible locus has codimension at least two.
 + On 26 December 2026 we searched arXiv, Zenodo, GitHub and the web for an earlier answer to the conjecture and found none. We may have missed one.
 + The mathematics and the code were developed with AI assistance.
