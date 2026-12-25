@@ -1,0 +1,16 @@
+shapiro:
+  type: article
+  title: "Reducibility of spectral curves of finite Jacobi pencils"
+  author: Shapiro, Boris
+  date: 2026
+  serial-number:
+    arxiv: "2605.14817v2"
+  url: https://arxiv.org/abs/2605.14817v2
+faust:
+  type: article
+  title: "Reducibility and diagonal equality strata for finite Jacobi pencils"
+  author: Faust, Matthew
+  date: 2026
+  serial-number:
+    arxiv: "2609.28490"
+  url: https://arxiv.org/abs/2609.28490

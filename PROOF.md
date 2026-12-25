@@ -2,7 +2,7 @@
 
 This is an answer to Conjecture 7.3 of B. Shapiro, *Reducibility of spectral curves of finite Jacobi pencils*, [arXiv 2605.14817v2](https://arxiv.org/abs/2605.14817v2). The conjecture is true for chains of length at most 6 and false for length 7.
 
-26 December 2026. Not refereed.
+26 December 2026. Verified in Lean 4, not refereed. The Lean proof is in [lean/JacobiPencils](lean/JacobiPencils), and the names of the Lean theorems are given below.
 
 ## 1. The question
 
@@ -26,15 +26,17 @@ Shapiro proved this for $`n \le 4`$ and for factors of degree one.
 
 ## 2. Results
 
-> **Theorem 1 (the labels are centred).** Let $`F`$ be a factor of $`\chi_n`$, monic in $`\lambda`$ and labelled by $`S`$. Then
+> **Theorem 1 (centring theorem).** Let $`F`$ be a factor of $`\chi_n`$, monic in $`\lambda`$ and labelled by $`S`$. Then
 >
 > ```math
 > \sum_{i \in S} i = \frac{|S|\,(n+1)}{2}.
 > ```
 
-So the average of $`S`$ is always the middle of the chain. For small sets this is the same as symmetry.
+Lean: `centred`. So the average of $`S`$ is always the middle of the chain. For small sets this is the same as symmetry.
 
 > **Corollary 2.** Conjecture 7.3 is true if $`|S| \le 2`$ or $`|S| \ge n - 2`$, and it is true for all $`n \le 6`$.
+
+Lean: `reversal_of_card_le_two`, `conjecture73_of_le_six`. The case $`|S| \ge n - 2`$ is only in this text.
 
 > **Theorem 3 (counterexample).** Conjecture 7.3 is false for $`n = 7`$. Take
 >
@@ -54,7 +56,7 @@ So the average of $`S`$ is always the middle of the chain. For small sets this i
 >
 > and $`F`$ is labelled by $`S = \{1, 5, 6\}`$, which is not symmetric.
 
-Here all $`a_i`$ are real and all $`c_k`$ are positive, so $`A + wB`$ with $`w > 0`$ is an ordinary real Jacobi matrix. The conjecture therefore fails on the real Jacobi locus too, not only over the complex numbers.
+Lean: `isLabelledFactor_seven`, `not_conjecture73_seven`. Here all $`a_i`$ are real and all $`c_k`$ are positive, so $`A + wB`$ with $`w > 0`$ is an ordinary real Jacobi matrix. The conjecture therefore fails on the real Jacobi locus too, not only over the complex numbers.
 
 Together, $`n = 7`$ is the first length at which the conjecture fails.
 
@@ -162,7 +164,7 @@ $`\blacksquare`$
 
 ## 6. The family that contains the example
 
-This section is not needed for the results above. It shows where the example comes from and that there are infinitely many others.
+This section is not needed for the results above and is not part of the Lean proof. It shows where the example comes from and that there are infinitely many others.
 
 A factor of degree 3 is linear in $`t = w^2`$. Let $`a_1 = 0`$ and let $`F`$ be labelled by $`\{1, 5, 6\}`$. Write
 
@@ -220,7 +222,47 @@ This is the example of Theorem 3. The three determinants are not zero, the $`a_i
 
 For $`n = 7`$ the only centred sets that are not symmetric are $`\{1,5,6\}`$, its mirror image $`\{2,3,7\}`$, and their complements. All of them occur, by Theorem 3 and by reversing the chain. The symmetric sets occur too, at the spin point of the paper (Corollary 6.6). So for $`n = 7`$ a set $`S`$ is the label of a factor if and only if its average is 4.
 
-## 7. What is left open
+## 7. Energy levels: closed groups are balanced
+
+Read $`H(w) = A + wB`$ as the Hamiltonian of a chain of $`n`$ sites with energies $`a_i`$ and couplings $`wb_k`$. For small $`w`$ there is one level $`E_i(w)`$ near each $`a_i`$. If $`w`$ moves along a closed loop in the complex plane around branch points of the levels, the levels can be permuted. Call a set $`S`$ of sites **closed** if no loop takes a level $`E_i`$, $`i \in S`$, to a level outside $`S`$.
+
+> **Corollary 4.** A set of sites is closed if and only if it is the label of a factor of $`\chi_n`$. So the average of every nonempty closed set is $`(n+1)/2`$.
+
+*Proof.* Let $`S`$ be closed. Consider the product $`\prod_{i \in S}(\lambda + E_i(w))`$. Its coefficients can be continued along all paths that avoid the finitely many exceptional values of $`w`$ where two levels meet. As $`S`$ is closed, the result does not depend on the path. So the coefficients are holomorphic functions of $`w`$ outside finitely many points. They are bounded near these points, and they grow at most like a power of $`|w|`$, because the levels are $`O(|w|)`$. Hence they are polynomials in $`w`$. The product divides $`\chi_n`$ and has the label $`S`$, and Theorem 1 applies. Conversely, let $`S`$ be the label of $`F`$ and $`\chi_n = FG`$. Along a path without exceptional values $`F`$ and $`G`$ have no common root, so a level cannot pass from the roots of $`F`$ to the roots of $`G`$. $`\blacksquare`$
+
+Lean: `closedGroup_iff`, `closedGroup_centred`. There a closed set is defined by continuous loops of $`w`$ and continuous paths of eigenvalues.
+
+The balance can also be seen in the eigenvectors, and there it holds for every value of $`w`$. If $`v`$ is an eigenvector of $`H(w)`$ and $`w \ne 0`$, then $`v_1 \ne 0`$, because $`v_1 = 0`$ would give $`v = 0`$ by the three-term recurrence. The number $`v_n / v_1`$ compares the two ends of the chain.
+
+> **Proposition 5 (conserved product).** Let $`F`$ be a factor of $`\chi_n`$ with the label $`S`$. For $`w \ne 0`$ take the product of $`v_n / v_1`$ over the $`|S|`$ levels that belong to $`F`$, with multiplicity. It does not depend on $`w`$ and is equal to
+>
+> ```math
+> K_S = \prod_{i \in S} \left( \prod_{k \ge i} b_k \prod_{k < i} \frac{1}{b_k} \prod_{k < i} (a_i - a_k) \prod_{k > i} \frac{1}{a_i - a_k} \right).
+> ```
+
+*Proof.* Let $`\mu`$ be a root of $`F(\cdot, w)`$, so $`Hv = -\mu v`$. The recurrence gives
+
+```math
+\frac{v_n}{v_1} = \frac{(-1)^{n-1} L_{n-1}(\mu, w)}{w^{n-1}\, b_1 \cdots b_{n-1}}.
+```
+
+The product over the roots of $`F`$ is a constant times $`l(w) / w^{d(n-1)}`$. By Step 1 of Section 3 this is constant. To find it, take the power series $`\mu_i`$ of Step 2. Identity (1) for $`k = i, \dots, n-1`$ gives
+
+```math
+L_{n-1}(\mu_i)\, R_{i+1}(\mu_i) = w^{2(n-i)}\, c_i c_{i+1} \cdots c_{n-1}\, L_{i-1}(\mu_i).
+```
+
+Multiply over $`i \in S`$, divide by $`w^{d(n-1)}`$, which is the total power of $`w`$ by Theorem 1, and set $`w = 0`$. The constant terms of $`L_{i-1}(\mu_i)`$ and $`R_{i+1}(\mu_i)`$ are $`\prod_{k < i}(a_k - a_i)`$ and $`\prod_{k > i}(a_k - a_i)`$. $`\blacksquare`$
+
+Lean: `conserved_product`.
+
+So one state alone can be concentrated near one end as strongly as we like, with a ratio of order $`w^{n+1-2i}`$, but the states of a closed group compensate each other exactly. Theorem 1 is the statement that the exponents add up to zero. If $`S`$ contains all sites, then $`K_S = \pm\prod_k b_k^{2k-n}`$. This case holds for every chain and follows from classical formulas for Jacobi matrices.
+
+**The example.** For the chain of Theorem 3 the sites form two closed groups, $`\{1,5,6\}`$ and $`\{2,3,4,7\}`$. The product of $`|v_7/v_1|`$ is $`0.58630\ldots`$ for the first group and $`0.57392\ldots`$ for the second one, for every $`w \ne 0`$. A numerical continuation gives the following picture. There are nine branch points $`w^2`$. Loops around them exchange the sites $`1 \leftrightarrow 5`$, $`1 \leftrightarrow 6`$, $`2 \leftrightarrow 4`$, $`2 \leftrightarrow 7`$, $`3 \leftrightarrow 4`$ and $`3 \leftrightarrow 7`$, and never sites of different groups. At six more values of $`w^2`$ a level of one group meets a level of the other one. There the two eigenvectors coincide too, so $`H(w)`$ is not diagonalizable, but a small loop exchanges nothing. That $`\{1,5,6\}`$ is a closed group and that eigenvectors for the same eigenvalue are proportional is proved in Lean (`closedGroup_seven`, `eigenvector_unique`). The list of exchanges is numerical.
+
+The loops need complex $`w`$, that is, a chain with gain and loss. For real $`w`$ the levels never meet.
+
+## 8. What is left open
 
 - **Is every centred set a label?** For $`n = 7`$ the answer is yes. For $`n = 8`$ Theorem 1 leaves, up to complements, the seven symmetric cases listed in Remark 7.7 of the paper and one more: $`\{1,4,6,7\}`$ with complement $`\{2,3,5,8\}`$. We do not know if it occurs.
 - We do not show that the conjecture fails for every $`n \ge 7`$.
