@@ -160,21 +160,63 @@ $`\blacksquare`$
 
 **Consistency with Theorem 1 and with the real case.** We have $`1 + 5 + 6 = 12 = 3 \cdot 8/2`$. On the real Jacobi locus, Proposition 6.7 of the paper says that the ranks of the $`a_i`$, $`i \in S`$, in decreasing order are symmetric. Here the ranks of $`a_1, a_5, a_6`$ are $`4, 6, 2`$. So this condition holds, and the positions are still not symmetric.
 
-## 6. Where the example comes from
+## 6. The family that contains the example
 
-A factor of degree 3 is linear in $`t = w^2`$. If $`a_1 = 0`$ and $`F`$ is labelled by $`\{1, 5, 6\}`$, then
+This section is not needed for the results above. It shows where the example comes from and that there are infinitely many others.
+
+A factor of degree 3 is linear in $`t = w^2`$. Let $`a_1 = 0`$ and let $`F`$ be labelled by $`\{1, 5, 6\}`$. Write
 
 ```math
-F = \lambda(\lambda + a_5)(\lambda + a_6) + t\,(p\lambda + q), \qquad \text{so } F = 0 \text{ is the curve } t = -\frac{\lambda(\lambda + a_5)(\lambda + a_6)}{p\lambda + q}.
+B = \lambda + a_5, \quad C = \lambda + a_6, \quad X_k = \lambda + a_k, \quad D = p\lambda + q, \quad F = \lambda B C + t D.
 ```
 
-On this curve all $`R_k`$ become rational functions of $`\lambda`$. Step 2 above prescribes their zeros at $`-a_5`$ and $`-a_6`$. Choose $`a_5, a_6, a_7, c_6, p, q`$ freely and go from the right end of the chain to the left end:
+So $`F = 0`$ is the curve $`t = -\lambda B C / D`$, and on it every $`R_k`$ is a rational function of $`\lambda`$.
 
-- $`c_5`$ is given by one linear equation;
-- each of the pairs $`(a_4, c_4)`$, $`(a_3, c_3)`$, $`(a_2, c_2)`$ is given by two linear equations, which say that the next $`R_k`$ has the prescribed zeros;
-- $`c_1`$ is given by the condition $`R_1 = \chi_7 = 0`$ on the curve.
+**The construction.** Choose $`a_5, a_6, a_7, c_6, p, q`$ and define, one after the other:
 
-This gives a family with six free parameters, and a seventh one if all $`a_i`$ are shifted by a constant. The $`a_i`$ are distinct and the $`c_k`$ are nonzero for generic parameters, because this holds for the example of Theorem 3, which belongs to the family. So there are infinitely many counterexamples of length 7, also with real $`a_i`$ and positive $`c_k`$.
+1. $`r_6 = X_7 D + c_6 \lambda B`$, and $`c_5 = \dfrac{r_6(-a_6)}{a_6(a_7 - a_6)}`$. Then $`C`$ divides $`r_6 + c_5 \lambda X_7`$. Let $`r_5`$ be the quotient, of degree at most 1.
+2. $`(a_4, c_4)`$ such that $`BC`$ divides $`X_4\, r_5 D + c_4 \lambda\, r_6`$. Let $`r_4`$ be the quotient, of degree at most 1.
+3. $`(a_3, c_3)`$ such that $`BC`$ divides $`X_3\, r_4 + c_3 \lambda\, r_5`$. Let $`r_3`$ be the quotient, a constant.
+4. $`(a_2, c_2)`$ such that $`BC`$ divides $`X_2\, r_3 D + c_2 \lambda\, r_4`$. Let $`r_2`$ be the quotient, a constant.
+5. $`c_1 = -r_2 / r_3`$.
+
+**The linear systems.** Each of the steps 2, 3, 4 has the form: find $`(a, c)`$ such that $`(\lambda + a)P + c\lambda Q`$ vanishes at $`z_1 = -a_5`$ and $`z_2 = -a_6`$. The pairs $`(P, Q)`$ are $`(r_5 D, r_6)`$, $`(r_4, r_5)`$ and $`(r_3 D, r_4)`$. This is the system
+
+```math
+a\,P(z_i) + c\,z_i Q(z_i) = -z_i P(z_i) \quad (i = 1, 2), \qquad \Delta = P(z_1)\, z_2 Q(z_2) - P(z_2)\, z_1 Q(z_1).
+```
+
+It has exactly one solution if $`\Delta \ne 0`$.
+
+**Why this gives a factor.** The recurrence $`R_k = X_k R_{k+1} - t c_k R_{k+2}`$ with $`R_8 = 1`$ gives on the curve
+
+```math
+R_7 = X_7, \quad R_6 = \frac{C r_6}{D}, \quad R_5 = \frac{B C^2 r_5}{D}, \quad R_4 = \frac{B^2 C^3 r_4}{D^2}, \quad R_3 = \frac{B^3 C^4 r_3}{D^2}, \quad R_2 = \frac{B^4 C^5 r_2}{D^3},
+```
+
+```math
+\chi_7 = R_1 = \frac{\lambda B^4 C^5 (r_2 + c_1 r_3)}{D^3} = 0.
+```
+
+For example $`R_5 = B R_6 - t c_5 R_7 = BC(r_6 + c_5 \lambda X_7)/D`$, and the other steps are the same. So $`\chi_7`$ vanishes on the curve. If $`D`$ has no common root with $`\lambda B C`$, then $`F`$ is irreducible, because it is linear in $`t`$. Hence $`F`$ divides $`\chi_7`$.
+
+**The systems are invertible for generic parameters.** All quantities above are rational functions of $`(a_5, a_6, a_7, c_6, p, q)`$. A rational function that is defined and not zero at one point is not zero on a dense open set. So it is enough to look at one point. Take
+
+```math
+(a_5, a_6, a_7, c_6, p, q) = (-15, 10, -20, 30, -45, -150).
+```
+
+| step | result | determinant $`\Delta`$ |
+| --- | --- | --- |
+| 1 | $`r_6 = -15\lambda^2 + 300\lambda + 3000`$, $`\ c_5 = 5`$, $`\ r_5 = -10\lambda + 300`$ | |
+| 2 | $`a_4 = 5`$, $`\ c_4 = 40`$, $`\ r_4 = -150\lambda + 1500`$ | $`-9281250000`$ |
+| 3 | $`a_3 = 30`$, $`\ c_3 = 15`$, $`\ r_3 = -300`$ | $`-3750000`$ |
+| 4 | $`a_2 = -12`$, $`\ c_2 = 66`$, $`\ r_2 = 3600`$ | $`-8437500000`$ |
+| 5 | $`c_1 = 12`$ | |
+
+This is the example of Theorem 3. The three determinants are not zero, the $`a_i`$ are distinct, the $`c_k`$ are not zero, and $`D = -15(3\lambda + 10)`$ has no common root with $`\lambda B C`$. So all these conditions hold for generic parameters.
+
+**The number of parameters.** The label $`\{1,5,6\}`$ determines the factor $`F`$, so $`p`$ and $`q`$ can be recovered from $`(a, c)`$, and different parameters give different chains. With a shift of all $`a_i`$ by a constant this is a family of dimension 7 in the space of all $`(a, c)`$, which has dimension 13. The codimension is $`6 = \lceil 3 \cdot 4 / 2 \rceil`$, the number predicted by Conjecture 8.1 of the paper. Near the example of Theorem 3 all $`a_i`$ stay real and all $`c_k`$ stay positive if the parameters are real, so there are infinitely many real counterexamples.
 
 For $`n = 7`$ the only centred sets that are not symmetric are $`\{1,5,6\}`$, its mirror image $`\{2,3,7\}`$, and their complements. All of them occur, by Theorem 3 and by reversing the chain. The symmetric sets occur too, at the spin point of the paper (Corollary 6.6). So for $`n = 7`$ a set $`S`$ is the label of a factor if and only if its average is 4.
 
