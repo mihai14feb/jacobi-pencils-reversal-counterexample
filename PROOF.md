@@ -1,0 +1,185 @@
+# Reversal invariance for finite Jacobi pencils: the proof
+
+This is an answer to Conjecture 7.3 of B. Shapiro, *Reducibility of spectral curves of finite Jacobi pencils*, [arXiv 2605.14817v2](https://arxiv.org/abs/2605.14817v2). The conjecture is true for chains of length at most 6 and false for length 7.
+
+26 December 2026. Not refereed.
+
+## 1. The question
+
+Let $`n \ge 1`$, let $`a_1, \dots, a_n`$ be pairwise distinct complex numbers and let $`b_1, \dots, b_{n-1}`$ be nonzero complex numbers. Put $`c_k = b_k^2`$. Let $`A = \mathrm{diag}(a_1, \dots, a_n)`$, and let $`B`$ be the symmetric tridiagonal matrix with zero diagonal and entries $`b_1, \dots, b_{n-1}`$ next to the diagonal. The spectral polynomial is
+
+```math
+\chi_n(\lambda, w) = \det(\lambda I + A + wB).
+```
+
+Suppose $`F`$ is a factor of $`\chi_n`$ that is monic in $`\lambda`$. At $`w = 0`$ the polynomial $`\chi_n`$ is $`\prod_i (\lambda + a_i)`$, so there is exactly one set $`S \subseteq \{1, \dots, n\}`$ with
+
+```math
+F(\lambda, 0) = \prod_{i \in S} (\lambda + a_i).
+```
+
+We say that $`F`$ is **labelled** by $`S`$. The other factor is labelled by the complement of $`S`$.
+
+> **Conjecture 7.3 (Shapiro).** The set $`S`$ is invariant under $`i \mapsto n + 1 - i`$.
+
+Shapiro proved this for $`n \le 4`$ and for factors of degree one.
+
+## 2. Results
+
+> **Theorem 1 (the labels are centred).** Let $`F`$ be a factor of $`\chi_n`$, monic in $`\lambda`$ and labelled by $`S`$. Then
+>
+> ```math
+> \sum_{i \in S} i = \frac{|S|\,(n+1)}{2}.
+> ```
+
+So the average of $`S`$ is always the middle of the chain. For small sets this is the same as symmetry.
+
+> **Corollary 2.** Conjecture 7.3 is true if $`|S| \le 2`$ or $`|S| \ge n - 2`$, and it is true for all $`n \le 6`$.
+
+> **Theorem 3 (counterexample).** Conjecture 7.3 is false for $`n = 7`$. Take
+>
+> ```math
+> a = (0, -12, 30, 5, -15, 10, -20), \qquad c = (12, 66, 15, 40, 5, 30).
+> ```
+>
+> Then $`\chi_7 = F\,G`$ with
+>
+> ```math
+> F = \lambda(\lambda - 15)(\lambda + 10) - 15\,w^2(3\lambda + 10),
+> ```
+>
+> ```math
+> G = (\lambda - 12)(\lambda + 30)(\lambda + 5)(\lambda - 20) - w^2(123\lambda^2 - 850\lambda - 22200) + 2220\,w^4,
+> ```
+>
+> and $`F`$ is labelled by $`S = \{1, 5, 6\}`$, which is not symmetric.
+
+Here all $`a_i`$ are real and all $`c_k`$ are positive, so $`A + wB`$ with $`w > 0`$ is an ordinary real Jacobi matrix. The conjecture therefore fails on the real Jacobi locus too, not only over the complex numbers.
+
+Together, $`n = 7`$ is the first length at which the conjecture fails.
+
+## 3. Proof of Theorem 1
+
+The case $`n = 1`$ is clear, so let $`n \ge 2`$. Let $`d = |S|`$, which is the degree of $`F`$ in $`\lambda`$, and let $`C = c_1 c_2 \cdots c_{n-1} \ne 0`$.
+
+**Notation.** Let $`L_k`$ be the determinant of the block of $`\lambda I + A + wB`$ on the sites $`1, \dots, k`$, and let $`R_k`$ be the determinant of the block on the sites $`k, \dots, n`$. Put $`L_0 = R_{n+1} = 1`$. So $`L_n = R_1 = \chi_n`$. We use two standard identities for tridiagonal matrices. For $`1 \le k \le n-1`$,
+
+```math
+\chi_n = L_k R_{k+1} - w^2 c_k\, L_{k-1} R_{k+2}, \qquad (1)
+```
+
+and, with $`D`$ the determinant of the block on the sites $`2, \dots, n-1`$ (with $`D = 1`$ for $`n = 2`$),
+
+```math
+L_{n-1} R_2 = C\, w^{2(n-1)} + \chi_n D. \qquad (2)
+```
+
+The second one is the Desnanot–Jacobi identity: the two mixed minors are triangular with diagonal $`wb_1, \dots, wb_{n-1}`$.
+
+**Two resultants.** Consider the polynomials in $`w`$
+
+```math
+r = \mathrm{Res}_\lambda(F, R_2), \qquad l = \mathrm{Res}_\lambda(F, L_{n-1}).
+```
+
+Since $`F`$ is monic, $`\mathrm{Res}_\lambda(F, H)`$ is the product of the values of $`H`$ at the $`d`$ roots of $`F`$. So it is multiplicative in $`H`$ and depends only on $`H`$ modulo $`F`$. As $`F`$ divides $`\chi_n`$, identity (2) gives
+
+```math
+r\, l = \left(C\, w^{2(n-1)}\right)^d. \qquad (3)
+```
+
+In particular $`r`$ and $`l`$ are not zero, and each of them is a constant times a power of $`w`$.
+
+**Step 1: the degrees.** Let $`w \to \infty`$. Every root $`\mu`$ of $`F(\cdot, w)`$ is a root of $`\chi_n(\cdot, w)`$, so $`-\mu`$ is an eigenvalue of $`A + wB`$ and $`\mu = O(|w|)`$. The entries of the matrix $`\mu I + A + wB`$ are then $`O(|w|)`$. Hence $`R_2`$ and $`L_{n-1}`$, which are determinants of size $`n-1`$, have the value $`O(|w|^{n-1})`$ at $`\lambda = \mu`$. Taking the product over the $`d`$ roots,
+
+```math
+\deg r \le d(n-1), \qquad \deg l \le d(n-1).
+```
+
+By (3) the two degrees add up to $`2d(n-1)`$, so both are equal to $`d(n-1)`$. Since $`r`$ and $`l`$ are monomials, $`r = \rho\, w^{d(n-1)}`$ and $`l = \rho'\, w^{d(n-1)}`$ with nonzero constants.
+
+**Step 2: the orders at zero.** The roots $`-a_i`$, $`i \in S`$, of $`F(\lambda, 0)`$ are simple. By Hensel's lemma
+
+```math
+F = \prod_{i \in S} (\lambda - \mu_i), \qquad \mu_i \in ℂ[[w]], \quad \mu_i(0) = -a_i.
+```
+
+Fix $`i \in S`$ and write $`L_k(\mu_i)`$, $`R_k(\mu_i)`$ for the power series obtained by setting $`\lambda = \mu_i`$. If $`k \le i - 1`$, the constant term of $`L_k(\mu_i)`$ is $`\prod_{j \le k}(a_j - a_i) \ne 0`$, so $`L_k(\mu_i)`$ is invertible in $`ℂ[[w]]`$. Since $`\chi_n(\mu_i) = 0`$, identity (1) gives
+
+```math
+R_{k+1}(\mu_i) = w^2\, \frac{c_k L_{k-1}(\mu_i)}{L_k(\mu_i)}\, R_{k+2}(\mu_i) \qquad (1 \le k \le i - 1).
+```
+
+So every step from $`R_{i+1}`$ down to $`R_2`$ contributes a factor $`w^2`$, and $`w^{2(i-1)}`$ divides $`R_2(\mu_i)`$. In the same way, going from the left end to the right end, $`w^{2(n-i)}`$ divides $`L_{n-1}(\mu_i)`$. Taking the product over $`i \in S`$,
+
+```math
+w^{2\sum_{i \in S}(i-1)} \ \text{divides}\ r, \qquad w^{2\sum_{i \in S}(n-i)} \ \text{divides}\ l.
+```
+
+**Conclusion.** By Step 1,
+
+```math
+2\sum_{i \in S}(i-1) \le d(n-1), \qquad 2\sum_{i \in S}(n-i) \le d(n-1).
+```
+
+The two left sides add up to $`2d(n-1)`$, so both are equalities. The first one says $`\sum_{i \in S} i = d + d(n-1)/2 = d(n+1)/2`$. $`\blacksquare`$
+
+## 4. Proof of Corollary 2
+
+If $`|S| = 1`$, Theorem 1 says that $`S`$ is the middle site. If $`S = \{i, j\}`$, it says $`i + j = n + 1`$. So $`S`$ is symmetric if $`|S| \le 2`$. The complement of $`S`$ labels the other factor $`\chi_n / F`$, and a set is symmetric if and only if its complement is. This gives the case $`|S| \ge n - 2`$.
+
+Let $`n \le 6`$. The only case left is $`n = 6`$, $`|S| = 3`$. It does not occur, because $`|S|(n+1)/2 = 21/2`$ is not an integer. $`\blacksquare`$
+
+Theorem 1 also contains two results of Shapiro's paper: a factor of degree one belongs to the middle site (part of Theorem 5.3), and for even $`n`$ every factor has even degree in $`\lambda`$ (Proposition 2.3), because $`|S|(n+1)/2`$ must be an integer.
+
+## 5. Proof of Theorem 3
+
+The numbers $`a_i`$ are distinct, the $`c_k`$ are nonzero, and
+
+```math
+F(\lambda, 0) = \lambda(\lambda - 15)(\lambda + 10) = (\lambda + a_1)(\lambda + a_5)(\lambda + a_6).
+```
+
+It remains to check $`\chi_7 = FG`$. This is a finite computation with integers. The polynomial $`\chi_7 = P_7`$ is given by the recurrence
+
+```math
+P_0 = 1, \quad P_1 = \lambda + a_1, \quad P_k = (\lambda + a_k) P_{k-1} - w^2 c_{k-1} P_{k-2},
+```
+
+and both sides are equal to
+
+```math
+\begin{aligned}
+&\lambda^7 - 2\lambda^6 - 895\lambda^5 + 6800\lambda^4 + 127500\lambda^3 - 720000\lambda^2 - 5400000\lambda \\
+&\quad + w^2\,(-168\lambda^5 + 1180\lambda^4 + 68800\lambda^3 - 291000\lambda^2 - 5490000\lambda - 5400000) \\
+&\quad + w^4\,(7755\lambda^3 - 30900\lambda^2 - 1459500\lambda - 3330000) + w^6\,(-99900\lambda - 333000).
+\end{aligned}
+```
+
+$`\blacksquare`$
+
+**Consistency with Theorem 1 and with the real case.** We have $`1 + 5 + 6 = 12 = 3 \cdot 8/2`$. On the real Jacobi locus, Proposition 6.7 of the paper says that the ranks of the $`a_i`$, $`i \in S`$, in decreasing order are symmetric. Here the ranks of $`a_1, a_5, a_6`$ are $`4, 6, 2`$. So this condition holds, and the positions are still not symmetric.
+
+## 6. Where the example comes from
+
+A factor of degree 3 is linear in $`t = w^2`$. If $`a_1 = 0`$ and $`F`$ is labelled by $`\{1, 5, 6\}`$, then
+
+```math
+F = \lambda(\lambda + a_5)(\lambda + a_6) + t\,(p\lambda + q), \qquad \text{so } F = 0 \text{ is the curve } t = -\frac{\lambda(\lambda + a_5)(\lambda + a_6)}{p\lambda + q}.
+```
+
+On this curve all $`R_k`$ become rational functions of $`\lambda`$. Step 2 above prescribes their zeros at $`-a_5`$ and $`-a_6`$. Choose $`a_5, a_6, a_7, c_6, p, q`$ freely and go from the right end of the chain to the left end:
+
+- $`c_5`$ is given by one linear equation;
+- each of the pairs $`(a_4, c_4)`$, $`(a_3, c_3)`$, $`(a_2, c_2)`$ is given by two linear equations, which say that the next $`R_k`$ has the prescribed zeros;
+- $`c_1`$ is given by the condition $`R_1 = \chi_7 = 0`$ on the curve.
+
+This gives a family with six free parameters, and a seventh one if all $`a_i`$ are shifted by a constant. The $`a_i`$ are distinct and the $`c_k`$ are nonzero for generic parameters, because this holds for the example of Theorem 3, which belongs to the family. So there are infinitely many counterexamples of length 7, also with real $`a_i`$ and positive $`c_k`$.
+
+For $`n = 7`$ the only centred sets that are not symmetric are $`\{1,5,6\}`$, its mirror image $`\{2,3,7\}`$, and their complements. All of them occur, by Theorem 3 and by reversing the chain. The symmetric sets occur too, at the spin point of the paper (Corollary 6.6). So for $`n = 7`$ a set $`S`$ is the label of a factor if and only if its average is 4.
+
+## 7. What is left open
+
+- **Is every centred set a label?** For $`n = 7`$ the answer is yes. For $`n = 8`$ Theorem 1 leaves, up to complements, the seven symmetric cases listed in Remark 7.7 of the paper and one more: $`\{1,4,6,7\}`$ with complement $`\{2,3,5,8\}`$. We do not know if it occurs.
+- We do not show that the conjecture fails for every $`n \ge 7`$.
+- Conjectures 7.6, 8.1 and 8.2 of the paper are not treated here.
