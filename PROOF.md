@@ -18,7 +18,7 @@ Suppose $`F`$ is a factor of $`\chi_n`$ that is monic in $`\lambda`$. At $`w = 0
 F(\lambda, 0) = \prod_{i \in S} (\lambda + a_i).
 ```
 
-We say that $`F`$ is **labelled** by $`S`$. The other factor is labelled by the complement of $`S`$.
+We say that $`F`$ is **labeled** by $`S`$. The other factor is labeled by the complement of $`S`$.
 
 > **Conjecture 7.3 (Shapiro).** The set $`S`$ is invariant under $`i \mapsto n + 1 - i`$.
 
@@ -26,13 +26,13 @@ Shapiro proved this for $`n \le 4`$ and for factors of degree one.
 
 ## 2. Results
 
-> **Theorem 1 (centring theorem).** Let $`F`$ be a factor of $`\chi_n`$, monic in $`\lambda`$ and labelled by $`S`$. Then
+> **Theorem 1 (centering theorem).** Let $`F`$ be a factor of $`\chi_n`$, monic in $`\lambda`$ and labeled by $`S`$. Then
 >
 > ```math
 > \sum_{i \in S} i = \frac{|S|\,(n+1)}{2}.
 > ```
 
-Lean: `centred`. So the average of $`S`$ is always the middle of the chain. For small sets this is the same as symmetry.
+Lean: `centered`. So the average of $`S`$ is always the middle of the chain. For small sets this is the same as symmetry.
 
 > **Corollary 2.** Conjecture 7.3 is true if $`|S| \le 2`$ or $`|S| \ge n - 2`$, and it is true for all $`n \le 6`$.
 
@@ -54,9 +54,9 @@ Lean: `reversal_of_card_le_two`, `conjecture73_of_le_six`. For $`|S| \ge n - 2`$
 > G = (\lambda - 12)(\lambda + 30)(\lambda + 5)(\lambda - 20) - w^2(123\lambda^2 - 850\lambda - 22200) + 2220\,w^4,
 > ```
 >
-> and $`F`$ is labelled by $`S = \{1, 5, 6\}`$, which is not symmetric.
+> and $`F`$ is labeled by $`S = \{1, 5, 6\}`$, which is not symmetric.
 
-Lean: `isLabelledFactor_seven`, `not_conjecture73_seven`, `F7_irreducible`, `G7_irreducible`. Here all $`a_i`$ are real and all $`c_k`$ are positive, so $`A + wB`$ with $`w > 0`$ is an ordinary real Jacobi matrix. The conjecture therefore fails on the real Jacobi locus too, not only over the complex numbers.
+Lean: `isLabeledFactor_seven`, `not_conjecture73_seven`, `F7_irreducible`, `G7_irreducible`. Here all $`a_i`$ are real and all $`c_k`$ are positive, so $`A + wB`$ with $`w > 0`$ is an ordinary real Jacobi matrix. The conjecture therefore fails on the real Jacobi locus too, not only over the complex numbers.
 
 Together, $`n = 7`$ is the first length at which the conjecture fails. Section 8 shows that it fails for $`n = 8`$ too, and Section 9 treats the lengths up to 25.
 
@@ -160,7 +160,7 @@ and both sides are equal to
 
 $`\blacksquare`$
 
-**The factors are irreducible.** Both factors are irreducible over $`\mathbb{C}`$. A monic factor of $`F`$ or $`G`$ also has a label, and by Theorem 1 this label is centred. No proper nonempty subset of $`\{1,5,6\}`$ has average 4, so $`F`$ is irreducible. The only such subsets of $`\{2,3,4,7\}`$ are $`\{4\}`$ and its complement $`\{2,3,7\}`$, so a proper factorization of $`G`$ would contain a factor $`\lambda + p(w)`$ with $`p(0) = 5`$. Then $`G(-p(w), w) = 0`$. If $`p`$ had degree $`m \ge 2`$, the term $`p^4`$ of degree $`4m`$ could not cancel. If $`p = uw + 5`$, the coefficient of $`w`$ gives $`u = 0`$, but $`G(-5, w) = 14875\,w^2 + 2220\,w^4 \ne 0`$.
+**The factors are irreducible.** Both factors are irreducible over $`\mathbb{C}`$. A monic factor of $`F`$ or $`G`$ also has a label, and by Theorem 1 this label is centered. No proper nonempty subset of $`\{1,5,6\}`$ has average 4, so $`F`$ is irreducible. The only such subsets of $`\{2,3,4,7\}`$ are $`\{4\}`$ and its complement $`\{2,3,7\}`$, so a proper factorization of $`G`$ would contain a factor $`\lambda + p(w)`$ with $`p(0) = 5`$. Then $`G(-p(w), w) = 0`$. If $`p`$ had degree $`m \ge 2`$, the term $`p^4`$ of degree $`4m`$ could not cancel. If $`p = uw + 5`$, the coefficient of $`w`$ gives $`u = 0`$, but $`G(-5, w) = 14875\,w^2 + 2220\,w^4 \ne 0`$.
 
 **Consistency with Theorem 1 and with the real case.** We have $`1 + 5 + 6 = 12 = 3 \cdot 8/2`$. On the real Jacobi locus, Proposition 6.7 of the paper says that the ranks of the $`a_i`$, $`i \in S`$, in decreasing order are symmetric. Here the ranks of $`a_1, a_5, a_6`$ are $`4, 6, 2`$. So this condition holds, and the positions are still not symmetric.
 
@@ -168,7 +168,7 @@ $`\blacksquare`$
 
 This section is not needed for the results above and is not part of the Lean proof. It shows where the example comes from and that there are infinitely many others.
 
-A factor of degree 3 is linear in $`t = w^2`$. Let $`a_1 = 0`$ and let $`F`$ be labelled by $`\{1, 5, 6\}`$. Write
+A factor of degree 3 is linear in $`t = w^2`$. Let $`a_1 = 0`$ and let $`F`$ be labeled by $`\{1, 5, 6\}`$. Write
 
 ```math
 B = \lambda + a_5, \quad C = \lambda + a_6, \quad X_k = \lambda + a_k, \quad D = p\lambda + q, \quad F = \lambda B C + t D.
@@ -222,7 +222,7 @@ This is the example of Theorem 3. The three determinants are not zero, the $`a_i
 
 **The number of parameters.** The label $`\{1,5,6\}`$ determines the factor $`F`$, so $`p`$ and $`q`$ can be recovered from $`(a, c)`$, and different parameters give different chains. With a shift of all $`a_i`$ by a constant this is a family of dimension 7 in the space of all $`(a, c)`$, which has dimension 13. The codimension is $`6 = \lceil 3 \cdot 4 / 2 \rceil`$, the number predicted by Conjecture 8.1 of the paper. Near the example of Theorem 3 all $`a_i`$ stay real and all $`c_k`$ stay positive if the parameters are real, so there are infinitely many real counterexamples.
 
-For $`n = 7`$ the only centred sets that are not symmetric are $`\{1,5,6\}`$, its mirror image $`\{2,3,7\}`$, and their complements. All of them occur, by Theorem 3 and by reversing the chain. The symmetric sets occur too, at the spin point of the paper (Corollary 6.6). So for $`n = 7`$ a set $`S`$ is the label of a factor if and only if its average is 4.
+For $`n = 7`$ the only centered sets that are not symmetric are $`\{1,5,6\}`$, its mirror image $`\{2,3,7\}`$, and their complements. All of them occur, by Theorem 3 and by reversing the chain. The symmetric sets occur too, at the spin point of the paper (Corollary 6.6). So for $`n = 7`$ a set $`S`$ is the label of a factor if and only if its average is 4.
 
 ## 7. Energy levels: closed groups are balanced
 
@@ -232,7 +232,7 @@ Read $`H(w) = A + wB`$ as the Hamiltonian of a chain of $`n`$ sites with energie
 
 *Proof.* Let $`S`$ be closed. Consider the product $`\prod_{i \in S}(\lambda + E_i(w))`$. Its coefficients can be continued along all paths that avoid the finitely many exceptional values of $`w`$ where two levels meet. As $`S`$ is closed, the result does not depend on the path. So the coefficients are holomorphic functions of $`w`$ outside finitely many points. They are bounded near these points, and they grow at most like a power of $`|w|`$, because the levels are $`O(|w|)`$. Hence they are polynomials in $`w`$. The product divides $`\chi_n`$ and has the label $`S`$, and Theorem 1 applies. Conversely, let $`S`$ be the label of $`F`$ and $`\chi_n = FG`$. Along a path without exceptional values $`F`$ and $`G`$ have no common root, so a level cannot pass from the roots of $`F`$ to the roots of $`G`$. $`\blacksquare`$
 
-Lean: `closedGroup_iff`, `closedGroup_centred`. There a closed set is defined by continuous loops of $`w`$ and continuous paths of eigenvalues.
+Lean: `closedGroup_iff`, `closedGroup_centered`. There a closed set is defined by continuous loops of $`w`$ and continuous paths of eigenvalues.
 
 The balance can also be seen in the eigenvectors, and there it holds for every value of $`w`$. If $`v`$ is an eigenvector of $`H(w)`$ and $`w \ne 0`$, then $`v_1 \ne 0`$, because $`v_1 = 0`$ would give $`v = 0`$ by the three-term recurrence. The number $`v_n / v_1`$ compares the two ends of the chain.
 
@@ -305,11 +305,11 @@ For $`n = 8`$ the set $`\{1,4,6,7\}`$ has the right average and is not symmetric
 
 Lean: `exists_label_eight`, `exists_irreducible_eight`, `not_conjecture73_eight`.
 
-The polynomial of $`t`$ has no real root, so this chain is not real. Up to complements $`\{1,4,6,7\}`$ is the only centred set for $`n = 8`$ that is not symmetric, and all symmetric sets are labels by Corollary 6.6 of the paper. So for $`n = 8`$, as for $`n = 7`$, every centred set is a label. With positive $`c_k`$ this can be checked by computer.
+The polynomial of $`t`$ has no real root, so this chain is not real. Up to complements $`\{1,4,6,7\}`$ is the only centered set for $`n = 8`$ that is not symmetric, and all symmetric sets are labels by Corollary 6.6 of the paper. So for $`n = 8`$, as for $`n = 7`$, every centered set is a label. With positive $`c_k`$ this can be checked by computer.
 
 > **Proposition 7 (computer-assisted).** Let $`n \le 8`$. A set $`S`$ of sites is the label of a factor for some real chain with all $`c_k > 0`$ if and only if $`S`$ is empty or its average is $`(n+1)/2`$.
 
-*Proof.* One direction is Theorem 1. For the other one, the empty set and the whole chain are the labels of 1 and of $`\chi_n`$. Of the other sets it is enough to treat one of each complementary pair, which leaves 25 sets. For each of them we fix some of the numbers $`a_i`$, $`c_k`$ and of the coefficients of the two factors at rational values. The equations $`\chi_n = FG`$ are then a square system for the other numbers. The Krawczyk test in ball arithmetic proves that it has a solution near a given point, and that at this solution the $`a_i`$ are distinct and all $`c_k`$ are positive. The script is [numerics/centred_sets.py](numerics/centred_sets.py). $`\blacksquare`$
+*Proof.* One direction is Theorem 1. For the other one, the empty set and the whole chain are the labels of 1 and of $`\chi_n`$. Of the other sets it is enough to treat one of each complementary pair, which leaves 25 sets. For each of them we fix some of the numbers $`a_i`$, $`c_k`$ and of the coefficients of the two factors at rational values. The equations $`\chi_n = FG`$ are then a square system for the other numbers. The Krawczyk test in ball arithmetic proves that it has a solution near a given point, and that at this solution the $`a_i`$ are distinct and all $`c_k`$ are positive. The script is [numerics/centered_sets.py](numerics/centered_sets.py). $`\blacksquare`$
 
 This proposition is not part of the Lean proof. For example, for $`\{1,4,6,7\}`$ there is such a chain with $`a_1 = 18`$, $`a_4 = -14`$, $`a_5 = -8`$, $`c_1 = 340`$, $`c_3 = 270`$, $`c_5 = 180`$, $`c_6 = 135`$ and
 
@@ -376,6 +376,6 @@ This section is not part of the Lean proof.
 
 ## 10. What is left open
 
-- **Is every centred set a label?** For $`n \le 8`$ the answer is yes. We do not know the answer for $`n \ge 9`$. For larger $`n`$ a count of parameters suggests that the answer is no, but this is not a proof.
+- **Is every centered set a label?** For $`n \le 8`$ the answer is yes. We do not know the answer for $`n \ge 9`$. For larger $`n`$ a count of parameters suggests that the answer is no, but this is not a proof.
 - **Does the conjecture fail for every $`n \ge 7`$?** We know this only for $`n \le 25`$. The four equations of Section 9 have the same form for every $`n`$, but we have no proof that they always have a suitable solution.
 - Conjectures 7.6, 8.1 and 8.2 of the paper are not treated here.

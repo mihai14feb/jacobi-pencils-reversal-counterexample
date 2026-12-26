@@ -1,5 +1,5 @@
 /-
-The behaviour of the resultants for `w → ∞`: with `s = 1 / w` everything becomes integral over the polynomials in `s`,
+The behavior of the resultants for `w → ∞`: with `s = 1 / w` everything becomes integral over the polynomials in `s`,
 and this bounds the degree of the resultants in `w`.
 -/
 import JacobiPencils.Zero

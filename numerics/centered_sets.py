@@ -1,8 +1,8 @@
 """
-For n <= 8 every centred set S of sites is the label of a factor of a real Jacobi chain with all c_k > 0.
+For n <= 8 every centered set S of sites is the label of a factor of a real Jacobi chain with all c_k > 0.
 
-Usage:  python centred_sets.py            verify the stored chains (centred_sets.json) with ball arithmetic
-        python centred_sets.py --search   look for new chains and store them
+Usage:  python centered_sets.py            verify the stored chains (centered_sets.json) with ball arithmetic
+        python centered_sets.py --search   look for new chains and store them
 
 The unknowns are a_1..a_n, c_1..c_{n-1} and the coefficients of the two factors F and G (w^2 is written y). The
 equations say that all coefficients of chi_n - F G vanish. For every S the file stores rational values of all unknowns.
@@ -15,10 +15,10 @@ from fractions import Fraction
 from flint import arb, arb_mat, ctx, fmpq
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(HERE, "centred_sets.json")
+DATA = os.path.join(HERE, "centered_sets.json")
 
-def centred_sets(n):
-    """Centred sets up to complements, without the empty set and the full set."""
+def centered_sets(n):
+    """Centered sets up to complements, without the empty set and the full set."""
     out = []
     for d in range(1, n // 2 + 1):
         for S in itertools.combinations(range(1, n + 1), d):
@@ -110,13 +110,13 @@ def certify(n, S, point, dep):
 
 def main():
     if "--search" in sys.argv:
-        import centred_sets_search as cs
+        import centered_sets_search as cs
         cs.run(DATA)
     data = json.load(open(DATA))
     t = time.time()
     total = 0
     for n in range(3, 9):
-        for S in centred_sets(n):
+        for S in centered_sets(n):
             e = data["%d:%s" % (n, "".join(map(str, S)))]
             ok, X = certify(n, S, [Fraction(s) for s in e["point"]], e["dep"])
             assert ok, (n, S)

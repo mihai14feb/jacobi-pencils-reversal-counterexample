@@ -1,11 +1,11 @@
-# Labels of factors of finite Jacobi pencils
+# Labels of factors of finite Jacobi pencils: centered, but not always symmetric
 
 An answer to Conjecture 7.3 of Boris Shapiro, *Reducibility of spectral curves of finite Jacobi pencils*
 ([arXiv 2605.14817v2](https://arxiv.org/abs/2605.14817v2)). The conjecture is true for chains of length at most 6
 and false for every length from 7 to 25. Lengths 7 and 8 are settled in Lean, lengths 9 to 25 by a computation with rigorous error
 bounds. In place of the conjecture there is a theorem for chains of every length.
 
-**Paper:** [Labels of factors of finite Jacobi pencils](paper/jacobi-pencils-reversal-counterexample.pdf) (8 pages, Typst source in
+**Paper:** [Labels of factors of finite Jacobi pencils: centered, but not always symmetric](paper/jacobi-pencils-reversal-counterexample.pdf) (9 pages, Typst source in
 `paper/src/`). The same proof in Markdown, with the names of the Lean theorems: [PROOF.md](PROOF.md).
 **Lean 4:** the statements and the final theorems are in [Main.lean](lean/JacobiPencils/Main.lean),
 [Factors.lean](lean/JacobiPencils/Factors.lean) and [Eight.lean](lean/JacobiPencils/Eight.lean).
@@ -28,7 +28,7 @@ chain. We call S the label of F. The conjecture says that S is symmetric: i is i
 
 ## The answer
 
-**Theorem 1 (centring theorem).** The sum of the elements of S is always |S|(n + 1)/2. In other words, the average of a label is the
+**Theorem 1 (centering theorem).** The sum of the elements of S is always |S|(n + 1)/2. In other words, the average of a label is the
 middle of the chain.
 
 **Corollary 2.** The conjecture is true if |S| ≤ 2 or |S| ≥ n − 2, and it is true for all n ≤ 6.
@@ -56,10 +56,10 @@ chains with rational a_i and c_k, checked in exact arithmetic, but some of their
 
 ```lean
 def Conjecture73 (n : ℕ) : Prop :=
-  ∀ (a b : ℕ → ℂ) (F : ℂ[X][X]) (S : Finset ℕ), IsLabelledFactor a b n F S →
+  ∀ (a b : ℕ → ℂ) (F : ℂ[X][X]) (S : Finset ℕ), IsLabeledFactor a b n F S →
     ∀ i ∈ Finset.Icc 1 n, (i ∈ S ↔ n + 1 - i ∈ S)
 
-theorem centred (h : IsLabelledFactor a b n F S) : 2 * ∑ i ∈ S, i = S.card * (n + 1)
+theorem centered (h : IsLabeledFactor a b n F S) : 2 * ∑ i ∈ S, i = S.card * (n + 1)
 theorem conjecture73_of_le_six (hn : n ≤ 6) : Conjecture73 n
 theorem not_conjecture73_seven : ¬ Conjecture73 7
 theorem not_conjecture73_eight : ¬ Conjecture73 8
@@ -71,7 +71,7 @@ Read A + wB as the Hamiltonian of a chain of n sites with the coupling w. When w
 energy levels can be permuted.
 
 - **Corollary 4.** A set of sites is closed under all these permutations if and only if it is the label of a factor. So every nonempty
-  closed set is centred.
+  closed set is centered.
 - **Proposition 5.** For the eigenvectors v of a closed group, the product of the ratios v_n / v_1 does not depend on w. One state can
   sit almost completely at one end of the chain, but the states of a closed group balance each other exactly.
 
@@ -109,17 +109,17 @@ print(factor_list(q.subs(w, 0)))        # the seven factors lambda + a_i
 
 | Statement | Lean 4 |
 | --- | --- |
-| Theorem 1 | `centred` |
+| Theorem 1 | `centered` |
 | Corollary 2 | `reversal_of_card_le_two`, `reversal_of_card_ge`, `conjecture73_of_le_six` |
-| Theorem 3 | `isLabelledFactor_seven`, `not_conjecture73_seven`, `F7_irreducible`, `G7_irreducible` |
+| Theorem 3 | `isLabeledFactor_seven`, `not_conjecture73_seven`, `F7_irreducible`, `G7_irreducible` |
 | Theorem 6 | `exists_label_eight`, `exists_irreducible_eight`, `not_conjecture73_eight` |
 | chi_n is the determinant | `chi_eq_det` |
-| Corollary 4 | `closedGroup_iff`, `closedGroup_centred`, `closedGroup_seven` |
+| Corollary 4 | `closedGroup_iff`, `closedGroup_centered`, `closedGroup_seven` |
 | Proposition 5 | `conserved_product`, `exists_eigenvector`, `eigenvector_unique` |
 
 ## What is left open
 
-- For n ≤ 8 every centred set is a label. We do not know if this is true for n ≥ 9.
+- For n ≤ 8 every centered set is a label. We do not know if this is true for n ≥ 9.
 - We do not show that the conjecture fails for every n ≥ 26. The four equations have the same form for every n, but we have no proof
   that they always have a suitable solution.
 
@@ -132,7 +132,7 @@ lake build
 ```
 
 This needs [elan](https://github.com/leanprover/elan); the versions are Lean 4.35.0 and Mathlib v4.35.0. To see the axioms, add
-`#print axioms JacobiPencil.centred` to a file that imports `JacobiPencils`. `python numerics/centred_sets.py` checks
+`#print axioms JacobiPencil.centered` to a file that imports `JacobiPencils`. `python numerics/centered_sets.py` checks
 Proposition 7 and `python numerics/longer_chains.py` checks Proposition 8. Both need python-flint. `python numerics/rational_chains.py`
 checks the chains with rational entries and needs only Python. The other scripts in `numerics/` need NumPy, SciPy, SymPy, mpmath and Matplotlib and are not part
 of any proof.

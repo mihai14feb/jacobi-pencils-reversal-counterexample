@@ -1,6 +1,6 @@
 /-
 Consequences of Theorem 1 for complementary factors and for irreducibility: Conjecture 7.3 holds for labels with at
-least `n - 2` sites, and a factor whose label has no proper centred subset is irreducible. Both factors of the
+least `n - 2` sites, and a factor whose label has no proper centered subset is irreducible. Both factors of the
 counterexample of length 7 are irreducible.
 -/
 import JacobiPencils.Main
@@ -11,8 +11,8 @@ namespace JacobiPencil
 open Polynomial
 
 /-- The complementary factor has the complementary label. -/
-theorem IsLabelledFactor.compl {a b : ℕ → ℂ} {n : ℕ} {F G : ℂ[X][X]} {S : Finset ℕ} (h : IsLabelledFactor a b n F S)
-    (hG : chi a b n = F * G) : IsLabelledFactor a b n G (Finset.Icc 1 n \ S) where
+theorem IsLabeledFactor.compl {a b : ℕ → ℂ} {n : ℕ} {F G : ℂ[X][X]} {S : Finset ℕ} (h : IsLabeledFactor a b n F S)
+    (hG : chi a b n = F * G) : IsLabeledFactor a b n G (Finset.Icc 1 n \ S) where
   distinct := h.distinct
   coupled := h.coupled
   monic := h.monic.of_mul_monic_left (hG ▸ (chi_monic a b n).1)
@@ -24,7 +24,7 @@ theorem IsLabelledFactor.compl {a b : ℕ → ℂ} {n : ℕ} {F G : ℂ[X][X]} {
     exact mul_right_cancel₀ (Finset.prod_ne_zero_iff.2 fun i _ => X_add_C_ne_zero (a i)) h0
 
 /-- Conjecture 7.3 holds for factors of degree at least `n - 2`, for chains of every length `n`. -/
-theorem reversal_of_card_ge {a b : ℕ → ℂ} {n : ℕ} {F : ℂ[X][X]} {S : Finset ℕ} (h : IsLabelledFactor a b n F S)
+theorem reversal_of_card_ge {a b : ℕ → ℂ} {n : ℕ} {F : ℂ[X][X]} {S : Finset ℕ} (h : IsLabeledFactor a b n F S)
     (hc : n ≤ S.card + 2) : ∀ i ∈ Finset.Icc 1 n, (i ∈ S ↔ n + 1 - i ∈ S) := by
   obtain ⟨G, hG⟩ := h.dvd
   have hcard : (Finset.Icc 1 n \ S).card ≤ 2 := by
@@ -58,25 +58,25 @@ theorem exists_split (a : ℕ → ℂ) (S : Finset ℕ) : ∀ p q : ℂ[X], p.Mo
         (mul_left_cancel₀ (X_add_C_ne_zero (a i)) (by rw [← h]; ring))
       exact ⟨T, hT.trans (Finset.subset_insert i S), hr⟩
 
-/-- A monic factor of a labelled factor has a label, which is a smaller set of sites. -/
-theorem IsLabelledFactor.exists_sublabel {a b : ℕ → ℂ} {n : ℕ} {f g : ℂ[X][X]} {S : Finset ℕ}
-    (h : IsLabelledFactor a b n (f * g) S) (hf : f.Monic) (hg : g.Monic) :
-    ∃ T ⊆ S, IsLabelledFactor a b n f T := by
+/-- A monic factor of a labeled factor has a label, which is a smaller set of sites. -/
+theorem IsLabeledFactor.exists_sublabel {a b : ℕ → ℂ} {n : ℕ} {f g : ℂ[X][X]} {S : Finset ℕ}
+    (h : IsLabeledFactor a b n (f * g) S) (hf : f.Monic) (hg : g.Monic) :
+    ∃ T ⊆ S, IsLabeledFactor a b n f T := by
   have hl := h.label
   rw [Polynomial.map_mul] at hl
   obtain ⟨T, hT, hfT⟩ := exists_split a S _ _ (hf.map _) (hg.map _) hl
   exact ⟨T, hT, h.distinct, h.coupled, hf, (Dvd.intro _ rfl).trans h.dvd, hT.trans h.subset, hfT⟩
 
-theorem IsLabelledFactor.natDegree {a b : ℕ → ℂ} {n : ℕ} {F : ℂ[X][X]} {S : Finset ℕ} (h : IsLabelledFactor a b n F
+theorem IsLabeledFactor.natDegree {a b : ℕ → ℂ} {n : ℕ} {F : ℂ[X][X]} {S : Finset ℕ} (h : IsLabeledFactor a b n F
     S) :
     F.natDegree = S.card := by
   rw [← h.monic.natDegree_map (evalRingHom (0 : ℂ)), h.label, natDegree_prod_of_monic _ _ fun i _ => monic_X_add_C _]
   simp
 
-/-- A labelled factor is irreducible if every factorization into monic factors is trivial on the labels. -/
-theorem IsLabelledFactor.irreducible_of {a b : ℕ → ℂ} {n : ℕ} {F : ℂ[X][X]} {S : Finset ℕ}
-    (h : IsLabelledFactor a b n F S) (hS : S.Nonempty)
-    (hT : ∀ (f : ℂ[X][X]) (T : Finset ℕ), f ∣ F → T ⊆ S → IsLabelledFactor a b n f T → 2 * T.card ≤ S.card → T = ∅) :
+/-- A labeled factor is irreducible if every factorization into monic factors is trivial on the labels. -/
+theorem IsLabeledFactor.irreducible_of {a b : ℕ → ℂ} {n : ℕ} {F : ℂ[X][X]} {S : Finset ℕ}
+    (h : IsLabeledFactor a b n F S) (hS : S.Nonempty)
+    (hT : ∀ (f : ℂ[X][X]) (T : Finset ℕ), f ∣ F → T ⊆ S → IsLabeledFactor a b n f T → 2 * T.card ≤ S.card → T = ∅) :
     Irreducible F := by
   rw [h.monic.irreducible_iff_natDegree']
   refine ⟨fun h1 => ?_, fun f g hf hg hfg hmem => ?_⟩
@@ -84,25 +84,25 @@ theorem IsLabelledFactor.irreducible_of {a b : ℕ → ℂ} {n : ℕ} {F : ℂ[X
     rw [h1, natDegree_one] at this
     exact (Finset.card_pos.2 hS).ne this
   · rw [Finset.mem_Ioc, h.natDegree] at hmem
-    have h' : IsLabelledFactor a b n (g * f) S := by rw [mul_comm, hfg]; exact h
+    have h' : IsLabeledFactor a b n (g * f) S := by rw [mul_comm, hfg]; exact h
     obtain ⟨T, hTS, hgT⟩ := h'.exists_sublabel hg hf
     have := hT g T ⟨f, by rw [mul_comm, hfg]⟩ hTS hgT (by rw [hgT.natDegree] at hmem; omega)
     rw [hgT.natDegree, this] at hmem
     simp at hmem
 
-/-- If no nonempty set of at most half of the sites of the label is centred, the factor is irreducible. -/
-theorem IsLabelledFactor.irreducible_of_not_centred {a b : ℕ → ℂ} {n : ℕ} {F : ℂ[X][X]} {S : Finset ℕ}
-    (h : IsLabelledFactor a b n F S) (hS : S.Nonempty)
+/-- If no nonempty set of at most half of the sites of the label is centered, the factor is irreducible. -/
+theorem IsLabeledFactor.irreducible_of_not_centered {a b : ℕ → ℂ} {n : ℕ} {F : ℂ[X][X]} {S : Finset ℕ}
+    (h : IsLabeledFactor a b n F S) (hS : S.Nonempty)
     (hT : ∀ T ∈ S.powerset, 2 * T.card ≤ S.card → 2 * ∑ i ∈ T, i = T.card * (n + 1) → T = ∅) : Irreducible F :=
-  h.irreducible_of hS fun _ T _ hTS hf hc => hT T (Finset.mem_powerset.2 hTS) hc (centred hf)
+  h.irreducible_of hS fun _ T _ hTS hf hc => hT T (Finset.mem_powerset.2 hTS) hc (centered hf)
 
 /-- The factor `F7` of the counterexample of length 7 is irreducible. -/
 theorem F7_irreducible : Irreducible F7 :=
-  isLabelledFactor_seven.irreducible_of_not_centred (by decide) (by decide)
+  isLabeledFactor_seven.irreducible_of_not_centered (by decide) (by decide)
 
-theorem isLabelledFactor_seven' :
-    IsLabelledFactor (fun i => za i) (fun k => (√(zc k : ℝ) : ℝ)) 7 G7 {2, 3, 4, 7} := by
-  have h := isLabelledFactor_seven.compl chi_seven
+theorem isLabeledFactor_seven' :
+    IsLabeledFactor (fun i => za i) (fun k => (√(zc k : ℝ) : ℝ)) 7 G7 {2, 3, 4, 7} := by
+  have h := isLabeledFactor_seven.compl chi_seven
   rwa [show Finset.Icc 1 7 \ {1, 5, 6} = ({2, 3, 4, 7} : Finset ℕ) by decide] at h
 
 /-- `G7` has no factor of degree one with the label `{4}`. -/
@@ -163,10 +163,10 @@ theorem G7_no_linear (p : ℂ[X]) (h0 : p.eval 0 = 5) : ¬ (X + C p) ∣ G7 := b
 
 /-- The complementary factor `G7` of the counterexample of length 7 is irreducible. -/
 theorem G7_irreducible : Irreducible G7 := by
-  refine isLabelledFactor_seven'.irreducible_of (by decide) fun f T hd hTS hf hc => ?_
+  refine isLabeledFactor_seven'.irreducible_of (by decide) fun f T hd hTS hf hc => ?_
   have h2 : ∀ T ∈ ({2, 3, 4, 7} : Finset ℕ).powerset, 2 * T.card ≤ ({2, 3, 4, 7} : Finset ℕ).card →
       2 * ∑ i ∈ T, i = T.card * (7 + 1) → T = ∅ ∨ T = {4} := by decide
-  rcases h2 T (Finset.mem_powerset.2 hTS) hc (centred hf) with h | rfl
+  rcases h2 T (Finset.mem_powerset.2 hTS) hc (centered hf) with h | rfl
   · exact h
   · exfalso
     have hdeg : f.natDegree = 1 := by rw [hf.natDegree]; rfl

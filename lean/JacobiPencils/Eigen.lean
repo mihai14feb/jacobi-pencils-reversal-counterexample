@@ -104,7 +104,7 @@ end
 take an eigenvector `v μ` of `A + w B`. The first components are not zero, and the product of
 (last component) / (first component) over the roots of `F (·, w)`, with multiplicity, is a constant that does not
 depend on `w`. -/
-theorem conserved_product {a b : ℕ → ℂ} {m : ℕ} {F : ℂ[X][X]} {S : Finset ℕ} (h : IsLabelledFactor a b (m + 1) F S)
+theorem conserved_product {a b : ℕ → ℂ} {m : ℕ} {F : ℂ[X][X]} {S : Finset ℕ} (h : IsLabeledFactor a b (m + 1) F S)
     {w : ℂ} (hw : w ≠ 0) (v : ℂ → Fin (m + 1) → ℂ)
     (hv : ∀ μ, (F.map (evalRingHom w)).IsRoot μ → IsEigenvector a b (m + 1) w μ (v μ)) :
     (∀ μ, (F.map (evalRingHom w)).IsRoot μ → v μ 0 ≠ 0) ∧

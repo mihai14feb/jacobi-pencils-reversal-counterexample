@@ -1,5 +1,5 @@
 /-
-The spectral polynomial of a finite Jacobi pencil, and the behaviour of the two resultants at `w = 0`.
+The spectral polynomial of a finite Jacobi pencil, and the behavior of the two resultants at `w = 0`.
 -/
 import JacobiPencils.Continuant
 import JacobiPencils.Hensel

@@ -1,8 +1,8 @@
-"""Search for the chains used by centred_sets.py: Levenberg-Marquardt from random real starts."""
+"""Search for the chains used by centered_sets.py: Levenberg-Marquardt from random real starts."""
 import json, time
 import numpy as np
 from scipy.linalg import qr
-from centred_sets import centred_sets, monomials
+from centered_sets import centered_sets, monomials
 
 def make(n, S):
     I = [i - 1 for i in S]; T = [i for i in range(n) if i not in I]
@@ -57,7 +57,7 @@ def entry(FJ, M, z):
 
 def run(path, sets=None, budget=60, seed=1):
     data = {}
-    for n, S in sets or [(n, S) for n in range(3, 9) for S in centred_sets(n)]:
+    for n, S in sets or [(n, S) for n in range(3, 9) for S in centered_sets(n)]:
         best, FJ, M = search(n, S, seed, budget)
         if best is None: raise SystemExit("nothing found for %s" % ((n, S),))
         data["%d:%s" % (n, "".join(map(str, S)))] = entry(FJ, M, best[1]); print(n, S, "gap %.3f" % best[0], flush=True)

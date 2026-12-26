@@ -1,6 +1,6 @@
 /-
 Continuants (determinants of tridiagonal matrices) and the facts about them that are used in the proof that
-the labels of the factors of a Jacobi pencil are centred.
+the labels of the factors of a Jacobi pencil are centered.
 -/
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Intervals

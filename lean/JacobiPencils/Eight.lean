@@ -1,5 +1,5 @@
 /-
-A chain of length 8 with a factor whose label is `{1, 4, 6, 7}`. This label is centred, but it is not symmetric, so
+A chain of length 8 with a factor whose label is `{1, 4, 6, 7}`. This label is centered, but it is not symmetric, so
 Conjecture 7.3 fails for `n = 8`. The entries of the chain are integral polynomials in a root `t` of
 `t^8 - 3 t^7 + 4 t^6 - t^5 - 2 t^4 + 2 t^3 + t^2 - t + 1`. The chain is antisymmetric, `a (9 - i) = - a i` and
 `c (8 - k) = c k`, and the second factor is `F (- lam, w)`.
@@ -326,7 +326,7 @@ theorem F8_monic (t y : ℂ[X]) : (F8 (C t) X (C y) : ℂ[X][X]).Monic := by
   ring
 
 /-- There is a chain of length 8 with a factor whose label is `{1, 4, 6, 7}`. -/
-theorem exists_label_eight : ∃ (a b : ℕ → ℂ) (F : ℂ[X][X]), IsLabelledFactor a b 8 F {1, 4, 6, 7} := by
+theorem exists_label_eight : ∃ (a b : ℕ → ℂ) (F : ℂ[X][X]), IsLabeledFactor a b 8 F {1, 4, 6, 7} := by
   obtain ⟨t, ht⟩ : ∃ t : ℂ, m8 t = 0 := by
     have hd : (m8 (X : ℂ[X])).natDegree = 8 := by unfold m8; compute_degree!
     obtain ⟨t, ht⟩ := IsAlgClosed.exists_root (m8 (X : ℂ[X])) (by
@@ -388,12 +388,12 @@ theorem not_conjecture73_eight : ¬ Conjecture73 8 := by
 /-- The two factors with the labels `{1, 4, 6, 7}` and `{2, 3, 5, 8}` are irreducible. -/
 theorem exists_irreducible_eight : ∃ (a b : ℕ → ℂ) (F G : ℂ[X][X]), chi a b 8 = F * G ∧ Irreducible F ∧ Irreducible
     G ∧
-    IsLabelledFactor a b 8 F {1, 4, 6, 7} ∧ IsLabelledFactor a b 8 G {2, 3, 5, 8} := by
+    IsLabeledFactor a b 8 F {1, 4, 6, 7} ∧ IsLabeledFactor a b 8 G {2, 3, 5, 8} := by
   obtain ⟨a, b, F, hF⟩ := exists_label_eight
   obtain ⟨G, hG⟩ := hF.dvd
   have hG' := hF.compl hG
   rw [show Finset.Icc 1 8 \ {1, 4, 6, 7} = ({2, 3, 5, 8} : Finset ℕ) by decide] at hG'
-  exact ⟨a, b, F, G, hG, hF.irreducible_of_not_centred (by decide) (by decide),
-    hG'.irreducible_of_not_centred (by decide) (by decide), hF, hG'⟩
+  exact ⟨a, b, F, G, hG, hF.irreducible_of_not_centered (by decide) (by decide),
+    hG'.irreducible_of_not_centered (by decide) (by decide), hF, hG'⟩
 
 end JacobiPencil

@@ -52,11 +52,11 @@ noncomputable def balance (a b : ℕ → ℂ) (n : ℕ) (S : Finset ℕ) : ℂ :
     ∏ k ∈ Finset.Ioc i n, (a i - a k)⁻¹
 
 /-- The resultant of `F` with the determinant of the chain without its last site is a monomial, with a known constant. -/
-theorem resultant_eq_monomial {a b : ℕ → ℂ} {m : ℕ} {F : ℂ[X][X]} {S : Finset ℕ} (h : IsLabelledFactor a b (m + 1) F S) :
+theorem resultant_eq_monomial {a b : ℕ → ℂ} {m : ℕ} {F : ℂ[X][X]} {S : Finset ℕ} (h : IsLabeledFactor a b (m + 1) F S) :
     ∃ ρ : ℂ, resultant F (K (dg a) (od b) 1 m) = C ρ * X ^ (S.card * m) ∧ F.natDegree = S.card ∧
       ρ * ∏ i ∈ S, ∏ k ∈ Finset.Ioc i (m + 1), (a k - a i) =
         ∏ i ∈ S, (∏ k ∈ Finset.Ico i (m + 1), b k ^ 2) * ∏ k ∈ Finset.Ico 1 i, (a k - a i) := by
-  have hcen := centred h
+  have hcen := centered h
   obtain ⟨ha, hb, hF, hdvd, hS, h0⟩ := h
   have hcc : (F.map ps).map PowerSeries.constantCoeff = ∏ i ∈ S, (X + C (a i)) := by
     rw [Polynomial.map_map, ← h0]

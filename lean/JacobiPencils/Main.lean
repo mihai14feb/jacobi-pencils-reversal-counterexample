@@ -1,6 +1,6 @@
 /-
 Conjecture 7.3 (reversal invariance) of B. Shapiro, "Reducibility of spectral curves of finite Jacobi pencils",
-arXiv:2605.14817v2: the labels of the factors are always centred, the conjecture holds for chains of length at most 6,
+arXiv:2605.14817v2: the labels of the factors are always centered, the conjecture holds for chains of length at most 6,
 and it fails for length 7 (and for length 8, see `Eight.lean`).
 -/
 import JacobiPencils.Infinity
@@ -16,7 +16,7 @@ open Polynomial
 /-- `F` is a factor of the spectral polynomial `chi a b n = det (lam I + A + w B)`, monic in `lam`, and its label is
 the set `S` of sites: `F (lam, 0) = ∏ i ∈ S, (lam + a i)`. The chain is on the principal stratum: the diagonal entries
 `a 1, …, a n` are distinct and the entries `b 1, …, b (n - 1)` next to the diagonal are not zero. -/
-structure IsLabelledFactor (a b : ℕ → ℂ) (n : ℕ) (F : ℂ[X][X]) (S : Finset ℕ) : Prop where
+structure IsLabeledFactor (a b : ℕ → ℂ) (n : ℕ) (F : ℂ[X][X]) (S : Finset ℕ) : Prop where
   distinct : ∀ i ∈ Finset.Icc 1 n, ∀ j ∈ Finset.Icc 1 n, a i = a j → i = j
   coupled : ∀ k ∈ Finset.Icc 1 (n - 1), b k ≠ 0
   monic : F.Monic
@@ -26,11 +26,11 @@ structure IsLabelledFactor (a b : ℕ → ℂ) (n : ℕ) (F : ℂ[X][X]) (S : Fi
 
 /-- Shapiro's Conjecture 7.3 for chains of length `n`. -/
 def Conjecture73 (n : ℕ) : Prop :=
-  ∀ (a b : ℕ → ℂ) (F : ℂ[X][X]) (S : Finset ℕ), IsLabelledFactor a b n F S →
+  ∀ (a b : ℕ → ℂ) (F : ℂ[X][X]) (S : Finset ℕ), IsLabeledFactor a b n F S →
     ∀ i ∈ Finset.Icc 1 n, (i ∈ S ↔ n + 1 - i ∈ S)
 
-/-- **Theorem 1.** The label of a factor is centred: its average is the middle of the chain. -/
-theorem centred {a b : ℕ → ℂ} {n : ℕ} {F : ℂ[X][X]} {S : Finset ℕ} (h : IsLabelledFactor a b n F S) :
+/-- **Theorem 1.** The label of a factor is centered: its average is the middle of the chain. -/
+theorem centered {a b : ℕ → ℂ} {n : ℕ} {F : ℂ[X][X]} {S : Finset ℕ} (h : IsLabeledFactor a b n F S) :
     2 * ∑ i ∈ S, i = S.card * (n + 1) := by
   obtain ⟨ha, hb, hF, hdvd, hS, h0⟩ := h
   match n, ha, hb, hdvd, hS with
@@ -65,19 +65,19 @@ theorem centred {a b : ℕ → ℂ} {n : ℕ} {F : ℂ[X][X]} {S : Finset ℕ} (
     have e2 : S.card * (m + 2 + 1) = S.card * (m + 1) + 2 * S.card := by ring
     omega
 
-/-- For `n ≤ 6` every centred set of sites is symmetric. -/
-theorem symmetric_of_centred_small : ∀ n ≤ 6, ∀ S ∈ (Finset.Icc 1 n).powerset, 2 * ∑ i ∈ S, i = S.card * (n + 1) →
+/-- For `n ≤ 6` every centered set of sites is symmetric. -/
+theorem symmetric_of_centered_small : ∀ n ≤ 6, ∀ S ∈ (Finset.Icc 1 n).powerset, 2 * ∑ i ∈ S, i = S.card * (n + 1) →
     ∀ i ∈ Finset.Icc 1 n, (i ∈ S ↔ n + 1 - i ∈ S) := by
   decide
 
 /-- **Corollary 2.** Conjecture 7.3 holds for all chains of length at most 6. -/
 theorem conjecture73_of_le_six {n : ℕ} (hn : n ≤ 6) : Conjecture73 n := fun _ _ _ S h =>
-  symmetric_of_centred_small n hn S (Finset.mem_powerset.2 h.subset) (centred h)
+  symmetric_of_centered_small n hn S (Finset.mem_powerset.2 h.subset) (centered h)
 
 /-- Conjecture 7.3 holds for factors of degree at most two, for chains of every length. -/
-theorem reversal_of_card_le_two {a b : ℕ → ℂ} {n : ℕ} {F : ℂ[X][X]} {S : Finset ℕ} (h : IsLabelledFactor a b n F S)
+theorem reversal_of_card_le_two {a b : ℕ → ℂ} {n : ℕ} {F : ℂ[X][X]} {S : Finset ℕ} (h : IsLabeledFactor a b n F S)
     (hc : S.card ≤ 2) : ∀ i ∈ Finset.Icc 1 n, (i ∈ S ↔ n + 1 - i ∈ S) := by
-  have hcen := centred h
+  have hcen := centered h
   intro i hi
   rw [Finset.mem_Icc] at hi
   have hcases : S.card = 0 ∨ S.card = 1 ∨ S.card = 2 := by omega
@@ -122,8 +122,8 @@ theorem chi_seven : chi (fun i => za i) (fun k => (√(zc k : ℝ) : ℝ)) 7 = F
   ring
 
 /-- **Theorem 3.** The factor `F7` of a real Jacobi pencil of length 7 has the label `{1, 5, 6}`. -/
-theorem isLabelledFactor_seven :
-    IsLabelledFactor (fun i => za i) (fun k => (√(zc k : ℝ) : ℝ)) 7 F7 {1, 5, 6} where
+theorem isLabeledFactor_seven :
+    IsLabeledFactor (fun i => za i) (fun k => (√(zc k : ℝ) : ℝ)) 7 F7 {1, 5, 6} where
   distinct := by
     intro i hi j hj hij
     have hz : za i = za j := by exact_mod_cast hij
@@ -148,7 +148,7 @@ theorem isLabelledFactor_seven :
 /-- Conjecture 7.3 is false for chains of length 7. -/
 theorem not_conjecture73_seven : ¬ Conjecture73 7 := by
   intro h
-  have := h _ _ _ _ isLabelledFactor_seven 1 (by decide)
+  have := h _ _ _ _ isLabeledFactor_seven 1 (by decide)
   revert this; decide
 
 end JacobiPencil

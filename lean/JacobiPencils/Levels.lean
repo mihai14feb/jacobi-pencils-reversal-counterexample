@@ -101,9 +101,9 @@ theorem locallyConstant_joined (Q : ℂ[X][X]) (A : Set ℂ) :
   exact h v hv
 
 /-- The levels of a closed group of sites belong to a factor of the spectral polynomial. -/
-theorem ClosedGroup.exists_isLabelledFactor {a b : ℕ → ℂ} {n : ℕ} {S : Finset ℕ}
+theorem ClosedGroup.exists_isLabeledFactor {a b : ℕ → ℂ} {n : ℕ} {S : Finset ℕ}
     (ha : ∀ i ∈ Finset.Icc 1 n, ∀ j ∈ Finset.Icc 1 n, a i = a j → i = j) (hb : ∀ k ∈ Finset.Icc 1 (n - 1), b k ≠ 0)
-    (h : ClosedGroup a b n S) : ∃ F, IsLabelledFactor a b n F S := by
+    (h : ClosedGroup a b n S) : ∃ F, IsLabeledFactor a b n F S := by
   classical
   have hm := (chi_monic a b n).1
   have h0 := separable_zero b ha
@@ -135,8 +135,8 @@ theorem ClosedGroup.exists_isLabelledFactor {a b : ℕ → ℂ} {n : ℕ} {S : F
   refine h1.trans (Finset.prod_congr rfl fun i _ => by simp)
 
 /-- The label of a factor is a closed group of sites. -/
-theorem IsLabelledFactor.closedGroup {a b : ℕ → ℂ} {n : ℕ} {F : ℂ[X][X]} {S : Finset ℕ}
-    (h : IsLabelledFactor a b n F S) : ClosedGroup a b n S := by
+theorem IsLabeledFactor.closedGroup {a b : ℕ → ℂ} {n : ℕ} {F : ℂ[X][X]} {S : Finset ℕ}
+    (h : IsLabeledFactor a b n F S) : ClosedGroup a b n S := by
   refine ⟨h.subset, fun γ E h0 h1 hreg hlev i hi hE => ?_⟩
   obtain ⟨G, hG⟩ := h.dvd
   have hfib : ∀ w, fib (chi a b n) w = fib F w * fib G w := fun w => by rw [hG]; simp [fib]
@@ -172,18 +172,18 @@ theorem IsLabelledFactor.closedGroup {a b : ℕ → ℂ} {n : ℕ} {F : ℂ[X][X
 /-- The closed groups of sites are exactly the labels of the factors of the spectral polynomial. -/
 theorem closedGroup_iff {a b : ℕ → ℂ} {n : ℕ} {S : Finset ℕ}
     (ha : ∀ i ∈ Finset.Icc 1 n, ∀ j ∈ Finset.Icc 1 n, a i = a j → i = j) (hb : ∀ k ∈ Finset.Icc 1 (n - 1), b k ≠ 0) :
-    ClosedGroup a b n S ↔ ∃ F, IsLabelledFactor a b n F S :=
-  ⟨fun h => h.exists_isLabelledFactor ha hb, fun ⟨_, h⟩ => h.closedGroup⟩
+    ClosedGroup a b n S ↔ ∃ F, IsLabeledFactor a b n F S :=
+  ⟨fun h => h.exists_isLabeledFactor ha hb, fun ⟨_, h⟩ => h.closedGroup⟩
 
 /-- **Corollary 4.** A closed group of levels is balanced: the average of its sites is the middle of the chain. -/
-theorem closedGroup_centred {a b : ℕ → ℂ} {n : ℕ} {S : Finset ℕ}
+theorem closedGroup_centered {a b : ℕ → ℂ} {n : ℕ} {S : Finset ℕ}
     (ha : ∀ i ∈ Finset.Icc 1 n, ∀ j ∈ Finset.Icc 1 n, a i = a j → i = j) (hb : ∀ k ∈ Finset.Icc 1 (n - 1), b k ≠ 0)
     (h : ClosedGroup a b n S) : 2 * ∑ i ∈ S, i = S.card * (n + 1) :=
-  let ⟨_, hF⟩ := h.exists_isLabelledFactor ha hb
-  centred hF
+  let ⟨_, hF⟩ := h.exists_isLabeledFactor ha hb
+  centered hF
 
 /-- In the real chain of length 7 of Theorem 3 the levels of the sites 1, 5, 6 form a closed group. -/
 theorem closedGroup_seven : ClosedGroup (fun i => za i) (fun k => (√(zc k : ℝ) : ℝ)) 7 {1, 5, 6} :=
-  isLabelledFactor_seven.closedGroup
+  isLabeledFactor_seven.closedGroup
 
 end JacobiPencil
