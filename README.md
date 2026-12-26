@@ -1,10 +1,11 @@
 # Labels of factors of finite Jacobi pencils
 
 An answer to Conjecture 7.3 of Boris Shapiro, *Reducibility of spectral curves of finite Jacobi pencils*
-([arXiv 2605.14817v2](https://arxiv.org/abs/2605.14817v2)), verified in Lean 4. The conjecture is true for chains of length at most 6
-and false for lengths 7 and 8. In its place there is a theorem for chains of every length.
+([arXiv 2605.14817v2](https://arxiv.org/abs/2605.14817v2)). The conjecture is true for chains of length at most 6
+and false for every length from 7 to 25. Lengths 7 and 8 are settled in Lean, lengths 9 to 25 by a computation with rigorous error
+bounds. In place of the conjecture there is a theorem for chains of every length.
 
-**Paper:** [Labels of factors of finite Jacobi pencils](paper/jacobi-pencils-reversal-counterexample.pdf) (7 pages, Typst source in
+**Paper:** [Labels of factors of finite Jacobi pencils](paper/jacobi-pencils-reversal-counterexample.pdf) (8 pages, Typst source in
 `paper/src/`). The same proof in Markdown, with the names of the Lean theorems: [PROOF.md](PROOF.md).
 **Lean 4:** the statements and the final theorems are in [Main.lean](lean/JacobiPencils/Main.lean),
 [Factors.lean](lean/JacobiPencils/Factors.lean) and [Eight.lean](lean/JacobiPencils/Eight.lean).
@@ -12,7 +13,7 @@ and false for lengths 7 and 8. In its place there is a theorem for chains of eve
 **Status (2026-12-26).** Theorems 1, 3 and 6, Corollaries 2 and 4 and Proposition 5 are formalized in Lean 4 without `sorry`. The
 proofs use only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. All 493 definitions, theorems and auxiliary lemmas
 of the project were also accepted by `nanoda`, a type checker written independently of Lean (55948 declarations with the parts of
-Mathlib that are used). Proposition 7 is proved by a computation with ball arithmetic outside Lean. No human expert has reviewed the
+Mathlib that are used). Propositions 7 and 8 are proved by computations with ball arithmetic outside Lean. No human expert has reviewed the
 proofs. A search of arXiv, Zenodo, GitHub and the web on 2026-12-26 found no earlier answer to the conjecture.
 
 ## The question
@@ -48,6 +49,10 @@ are integral polynomials in a root of t⁸ − 3t⁷ + 4t⁶ − t⁵ − 2t⁴ 
 
 **Proposition 7 (computer-assisted, not in Lean).** For n ≤ 8 a nonempty set S is the label of a factor of some real chain with all
 c_k > 0 if and only if its average is (n + 1)/2.
+
+**Proposition 8 (computer-assisted, not in Lean).** The conjecture is false for every n from 7 to 25. For each of these n there is a chain
+with a factor whose label is {1, 4, n − 2, n − 1}. These chains have complex entries in general. For n = 9, 11, 13 there are also
+chains with rational a_i and c_k, checked in exact arithmetic, but some of their c_k are negative.
 
 ```lean
 def Conjecture73 (n : ℕ) : Prop :=
@@ -99,6 +104,8 @@ print(factor_list(q.subs(w, 0)))        # the seven factors lambda + a_i
    parametrization. On it the conditions on the chain can be solved one after the other, and each step is linear.
 4. For n = 8 the complement of {1, 4, 6, 7} is its mirror image. So one looks for a chain with a_{9−i} = −a_i and c_{8−k} = c_k, and for
    a factorization chi_8 = F(lambda, w) F(−lambda, w).
+5. For {1, 4, n − 2, n − 1} we fix a rational curve with this label. Then the conditions on the chain become four equations with four
+   unknowns, for every n.
 
 | Statement | Lean 4 |
 | --- | --- |
@@ -113,7 +120,8 @@ print(factor_list(q.subs(w, 0)))        # the seven factors lambda + a_i
 ## What is left open
 
 - For n ≤ 8 every centred set is a label. We do not know if this is true for n ≥ 9.
-- We do not show that the conjecture fails for every n ≥ 9.
+- We do not show that the conjecture fails for every n ≥ 26. The four equations have the same form for every n, but we have no proof
+  that they always have a suitable solution.
 
 ## Building
 
@@ -125,7 +133,8 @@ lake build
 
 This needs [elan](https://github.com/leanprover/elan); the versions are Lean 4.35.0 and Mathlib v4.35.0. To see the axioms, add
 `#print axioms JacobiPencil.centred` to a file that imports `JacobiPencils`. `python numerics/centred_sets.py` checks
-Proposition 7 and needs python-flint. The other scripts in `numerics/` need NumPy, SciPy, SymPy, mpmath and Matplotlib and are not part
+Proposition 7 and `python numerics/longer_chains.py` checks Proposition 8. Both need python-flint. `python numerics/rational_chains.py`
+checks the chains with rational entries and needs only Python. The other scripts in `numerics/` need NumPy, SciPy, SymPy, mpmath and Matplotlib and are not part
 of any proof.
 
 The mathematics and the code were developed with AI assistance. The repository is licensed under the [Apache License 2.0](LICENSE).

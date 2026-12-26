@@ -1,8 +1,8 @@
 # Reversal invariance for finite Jacobi pencils: the proof
 
-This is an answer to Conjecture 7.3 of B. Shapiro, *Reducibility of spectral curves of finite Jacobi pencils*, [arXiv 2605.14817v2](https://arxiv.org/abs/2605.14817v2). The conjecture is true for chains of length at most 6 and false for length 7.
+This is an answer to Conjecture 7.3 of B. Shapiro, *Reducibility of spectral curves of finite Jacobi pencils*, [arXiv 2605.14817v2](https://arxiv.org/abs/2605.14817v2). The conjecture is true for chains of length at most 6 and false for every length from 7 to 25.
 
-26 December 2026. Verified in Lean 4, not refereed. The Lean proof is in [lean/JacobiPencils](lean/JacobiPencils), and the names of the Lean theorems are given below.
+26 December 2026. Verified in Lean 4, except Propositions 7 and 8, which use a computation with ball arithmetic. Not refereed. The Lean proof is in [lean/JacobiPencils](lean/JacobiPencils), and the names of the Lean theorems are given below.
 
 ## 1. The question
 
@@ -58,7 +58,7 @@ Lean: `reversal_of_card_le_two`, `conjecture73_of_le_six`. For $`|S| \ge n - 2`$
 
 Lean: `isLabelledFactor_seven`, `not_conjecture73_seven`, `F7_irreducible`, `G7_irreducible`. Here all $`a_i`$ are real and all $`c_k`$ are positive, so $`A + wB`$ with $`w > 0`$ is an ordinary real Jacobi matrix. The conjecture therefore fails on the real Jacobi locus too, not only over the complex numbers.
 
-Together, $`n = 7`$ is the first length at which the conjecture fails. Section 8 shows that it fails for $`n = 8`$ too.
+Together, $`n = 7`$ is the first length at which the conjecture fails. Section 8 shows that it fails for $`n = 8`$ too, and Section 9 treats the lengths up to 25.
 
 ## 3. Proof of Theorem 1
 
@@ -322,8 +322,60 @@ This proposition is not part of the Lean proof. For example, for $`\{1,4,6,7\}`$
 
 The test also shows that the system is nonsingular at the solution. So near this chain the real chains with the label $`\{1,4,6,7\}`$ form a family of dimension 7 in the space of dimension 15. Its codimension is $`8 = 4 \cdot 4/2`$, the number predicted by Conjecture 8.1 of the paper.
 
-## 9. What is left open
+## 9. Longer chains
 
-- **Is every centred set a label?** For $`n \le 8`$ the answer is yes. We do not know the answer for $`n \ge 9`$.
-- We do not show that the conjecture fails for every $`n \ge 9`$.
+Let $`n \ge 7`$. The set $`S = \{1, 4, n-2, n-1\}`$ has the average $`(n+1)/2`$, and it is not symmetric, because its mirror image is $`\{2, 3, n-3, n\}`$.
+
+> **Proposition 8 (computer-assisted).** Conjecture 7.3 is false for every $`n`$ with $`7 \le n \le 25`$. For each of these $`n`$ there is a chain, in general with complex entries, that has a factor with the label $`\{1, 4, n-2, n-1\}`$. For $`n \ge 8`$ this factor is irreducible.
+
+*Proof: the curve.* Choose rational numbers $`q_1, q_4, q', q''`$, none of them $`\pm 1`$, with
+
+```math
+q_1 + q_4 + q' + q'' = 0, \qquad q_1 + 4q_4 + (n-2)q' + (n-1)q'' = 0,
+```
+
+put $`T(z) = (z-q_1)(z-q_4)(z-q')(z-q'')`$ and consider the curve
+
+```math
+\lambda = \frac{1}{z^2-1}, \qquad w^2 = \frac{T(z)}{(z^2-1)^2}.
+```
+
+Let $`a_1, a_4, a_{n-2}, a_{n-1}`$ be the numbers $`-1/(q^2-1)`$ for $`q = q_1, q_4, q', q''`$, and suppose that they are distinct. Write $`T(z) = z^4 + s_2 z^2 - s_3 z + s_4`$. Since $`z^2 = 1 + 1/\lambda`$ on the curve,
+
+```math
+\left(w^2 - (\lambda+1)^2 - s_2\lambda(\lambda+1) - s_4\lambda^2\right)^2 = s_3^2\,\lambda^3(\lambda+1).
+```
+
+The difference of the two sides has degree 4 in $`\lambda`$ with the leading coefficient $`T(1)\,T(-1) \ne 0`$. Let $`F`$ be its monic multiple. For $`w = 0`$ its roots are the values of $`\lambda`$ at the four zeros of $`T`$, so $`F(\lambda, 0) = \prod_{i \in S}(\lambda + a_i)`$. If $`s_3`$ were zero, $`T`$ would be even and two of the four numbers $`a_i`$ would be equal. So $`s_3 \ne 0`$, and $`F`$ is irreducible as a polynomial in $`\lambda`$ and $`w^2`$, because it is quadratic in $`w^2`$ and $`\lambda^3(\lambda+1)`$ is not a square. Hence $`F`$ divides $`\chi_n`$ as soon as $`\chi_n`$ vanishes on the curve.
+
+**The four equations.** The polynomials $`(z^2-1)^k L_k`$ have degree at most $`2k`$ in $`z`$ and no term $`z^{2k-1}`$, because the recurrence only uses $`(z^2-1)(\lambda+a_k)`$ and $`T`$. The same is true for the determinants from the right end. We look for a chain with
+
+```math
+\begin{aligned}
+(z^2-1)^k L_k &= (z-q_1)^k (z-q_4)^{k-3}\, e_k(z) \qquad (k \ge 3), \\
+(z^2-1)^j R_{n-j+1} &= (z-q'')^{j-1} (z-q')^{j-2} f_j(z) \qquad (j \ge 2),
+\end{aligned}
+```
+
+where $`e_k`$ and $`f_j`$ have degree at most 3. Fix $`a_2, a_3, a_n, c_{n-1}`$ and an $`m`$ with $`4 \le m \le n-3`$. Going from the left end to site $`m`$, each of $`c_1, c_2, c_3`$ is determined by one linear equation, and then each pair $`(a_{k+1}, c_k)`$ by two linear equations. Going from the right end to site $`m+1`$, the number $`c_{n-2}`$ and then the pairs $`(a_k, c_k)`$ are determined in the same way. By identity (1) with $`k = m`$, the polynomial $`\chi_n`$ vanishes on the curve if and only if $`e_m f_{n-m} = c_m\, e_{m-1} f_{n-m-1}`$. This holds for a suitable $`c_m`$ if $`e_m`$ is proportional to $`f_{n-m-1}`$ and $`e_{m-1}`$ to $`f_{n-m}`$. Since the term $`z^{2k-1}`$ is missing, the coefficient of $`z^2`$ in $`e_k`$ is $`kq_1 + (k-3)q_4`$ times the coefficient of $`z^3`$. For $`f_j`$ the same holds with the number $`(j-1)q'' + (j-2)q'`$. By the two conditions on the $`q`$'s these numbers are equal for both pairs. So, if the constant terms are not zero, each proportionality amounts to two equations. Together these are four equations for the four numbers $`a_2, a_3, a_n, c_{n-1}`$.
+
+**The computation.** For each $`n`$ from 7 to 25 we fix $`q_1`$ and $`q_4`$. The Krawczyk test in ball arithmetic proves that the four equations have a solution near a given point. The same computation shows that at this solution all divisions are allowed, the constant terms are not zero, the $`a_i`$ are distinct and the $`c_k`$ are not zero. The script is [numerics/longer_chains.py](numerics/longer_chains.py). For $`n \ge 8`$ no proper nonempty subset of $`S`$ has the average $`(n+1)/2`$, so $`F`$ is irreducible by Theorem 1. $`\blacksquare`$
+
+The method of Section 6 gives other examples for odd $`n`$, with the label $`\{1, (n+3)/2, n-1\}`$ and with rational entries. For $`n = 9`$ one can take
+
+```math
+\begin{aligned}
+a &= \left(0,\ -\tfrac{2637}{2000},\ -\tfrac{97929}{339334},\ \tfrac{90}{263},\ -\tfrac{279}{119},\ -9,\ -5,\ -3,\ 1\right), \\
+c &= \left(\tfrac{293}{2000},\ -\tfrac{1011933}{67866800},\ -\tfrac{4464943}{89244842},\ \tfrac{1758}{4471},\ -\tfrac{143}{119},\ -\tfrac{5}{6},\ -\tfrac{1}{2},\ 1\right).
+\end{aligned}
+```
+
+Then $`\chi_9`$ has the factor $`\lambda(\lambda-9)(\lambda-3) + w^2(2\lambda+3)`$ with the label $`\{1, 6, 8\}`$. Here some $`c_k`$ are negative, so $`B`$ is not real. The script [numerics/rational_chains.py](numerics/rational_chains.py) checks this example, and similar ones for $`n = 11`$ and $`n = 13`$, in exact arithmetic. For $`n \ge 9`$ we have no certified example with all $`c_k > 0`$.
+
+This section is not part of the Lean proof.
+
+## 10. What is left open
+
+- **Is every centred set a label?** For $`n \le 8`$ the answer is yes. We do not know the answer for $`n \ge 9`$. For larger $`n`$ a count of parameters suggests that the answer is no, but this is not a proof.
+- **Does the conjecture fail for every $`n \ge 7`$?** We know this only for $`n \le 25`$. The four equations of Section 9 have the same form for every $`n`$, but we have no proof that they always have a suitable solution.
 - Conjectures 7.6, 8.1 and 8.2 of the paper are not treated here.

@@ -25,7 +25,7 @@
 #v(0.6em)
 #block(inset: (x: 1.1cm))[
   #set text(size: 9.8pt)
-  *Abstract.* Let #mi(`A`) be a diagonal matrix with distinct entries and #mi(`B`) a tridiagonal matrix with zero diagonal and nonzero entries next to it. A factor of #mi(`\det(\lambda I + A + wB)`) selects at #mi(`w = 0`) a set #mi(`S`) of positions in the chain #mi(`1, \dots, n`). Shapiro conjectured that #mi(`S`) is always invariant under the reversal #mi(`i \mapsto n + 1 - i`). We show that the average of #mi(`S`) is always #mi(`(n+1)/2`). This proves the conjecture for sets with at most two elements and for all #mi(`n \le 6`). For #mi(`n = 7`) the conjecture is false. We give a real counterexample with small integer entries, for which #mi(`S = \{1, 5, 6\}`). For #mi(`n = 8`) it is false too, with #mi(`S = \{1, 4, 6, 7\}`). For #mi(`n \le 8`) every nonempty set with the average #mi(`(n+1)/2`) occurs. For the energy levels of the chain the theorem means that every group of levels that is closed under analytic continuation in #mi(`w`) is centred. The product of the end-to-end amplitude ratios of its eigenvectors does not depend on #mi(`w`). The results are verified in Lean 4, except the statement about all #mi(`n \le 8`), which uses a computation with ball arithmetic.
+  *Abstract.* Let #mi(`A`) be a diagonal matrix with distinct entries and #mi(`B`) a tridiagonal matrix with zero diagonal and nonzero entries next to it. A factor of #mi(`\det(\lambda I + A + wB)`) selects at #mi(`w = 0`) a set #mi(`S`) of positions in the chain #mi(`1, \dots, n`). Shapiro conjectured that #mi(`S`) is always invariant under the reversal #mi(`i \mapsto n + 1 - i`). We show that the average of #mi(`S`) is always #mi(`(n+1)/2`). This proves the conjecture for sets with at most two elements and for all #mi(`n \le 6`). For #mi(`n = 7`) the conjecture is false. We give a real counterexample with small integer entries, for which #mi(`S = \{1, 5, 6\}`). For #mi(`n = 8`) it is false too, with #mi(`S = \{1, 4, 6, 7\}`), and a computation with ball arithmetic shows that it is false for every #mi(`n`) from 7 to 25. For #mi(`n \le 8`) every nonempty set with the average #mi(`(n+1)/2`) occurs. For the energy levels of the chain the theorem means that every group of levels that is closed under analytic continuation in #mi(`w`) is centred. The product of the end-to-end amplitude ratios of its eigenvectors does not depend on #mi(`w`). The results are verified in Lean 4, except the statements about all sets for #mi(`n \le 8`) and about #mi(`9 \le n \le 25`), which use computations with ball arithmetic.
 
   *Keywords.* Jacobi matrices, matrix pencils, spectral curves, reducibility, resultants, formal verification in Lean 4.
 ]
@@ -217,10 +217,39 @@ For example, for #mi(`\{1,4,6,7\}`) there is such a chain with #mi(`a_1 = 18`), 
 \end{aligned}`)
 The test also shows that the system is nonsingular at the solution. So near this chain the real chains with the label #mi(`\{1,4,6,7\}`) form a family of dimension 7 in the space of dimension 15. Its codimension is #mi(`8 = 4 \cdot 4/2`), the number predicted by Conjecture 8.1 of @shapiro.
 
-#pagebreak(weak: true)
+= Longer chains
+
+Let #mi(`n \ge 7`). The set #mi(`S = \{1, 4, n-2, n-1\}`) has the average #mi(`(n+1)/2`), and it is not symmetric, because its mirror image is #mi(`\{2, 3, n-3, n\}`).
+
+#stmt("Proposition 8 (computer-assisted)")[Conjecture 7.3 is false for every #mi(`n`) with #mi(`7 \le n \le 25`). For each of these #mi(`n`) there is a chain, in general with complex entries, that has a factor with the label #mi(`\{1, 4, n-2, n-1\}`). For #mi(`n \ge 8`) this factor is irreducible.]
+
+_Proof: the curve._ Choose rational numbers #mi(`q_1, q_4, q', q''`), none of them #mi(`\pm 1`), with
+#mitex(`q_1 + q_4 + q' + q'' = 0, \qquad q_1 + 4q_4 + (n-2)q' + (n-1)q'' = 0,`)
+put #mi(`T(z) = (z-q_1)(z-q_4)(z-q')(z-q'')`) and consider the curve
+#mitex(`\lambda = \frac{1}{z^2-1}, \qquad w^2 = \frac{T(z)}{(z^2-1)^2}.`)
+Let #mi(`a_1, a_4, a_{n-2}, a_{n-1}`) be the numbers #mi(`-1/(q^2-1)`) for #mi(`q = q_1, q_4, q', q''`), and suppose that they are distinct. Write #mi(`T(z) = z^4 + s_2 z^2 - s_3 z + s_4`). Since #mi(`z^2 = 1 + 1/\lambda`) on the curve,
+#mitex(`\left(w^2 - (\lambda+1)^2 - s_2\lambda(\lambda+1) - s_4\lambda^2\right)^2 = s_3^2\,\lambda^3(\lambda+1).`)
+The difference of the two sides has degree 4 in #mi(`\lambda`) with the leading coefficient #mi(`T(1)\,T(-1) \ne 0`). Let #mi(`F`) be its monic multiple. For #mi(`w = 0`) its roots are the values of #mi(`\lambda`) at the four zeros of #mi(`T`), so #mi(`F(\lambda, 0) = \prod_{i \in S}(\lambda + a_i)`). If #mi(`s_3`) were zero, #mi(`T`) would be even and two of the four numbers #mi(`a_i`) would be equal. So #mi(`s_3 \ne 0`), and #mi(`F`) is irreducible as a polynomial in #mi(`\lambda`) and #mi(`w^2`), because it is quadratic in #mi(`w^2`) and #mi(`\lambda^3(\lambda+1)`) is not a square. Hence #mi(`F`) divides #mi(`\chi_n`) as soon as #mi(`\chi_n`) vanishes on the curve.
+
+*The four equations.* The polynomials #mi(`(z^2-1)^k L_k`) have degree at most #mi(`2k`) in #mi(`z`) and no term #mi(`z^{2k-1}`), because the recurrence only uses #mi(`(z^2-1)(\lambda+a_k)`) and #mi(`T`). The same is true for the determinants from the right end. We look for a chain with
+#mitex(`\begin{aligned}
+(z^2-1)^k L_k &= (z-q_1)^k (z-q_4)^{k-3}\, e_k(z) \qquad (k \ge 3), \\
+(z^2-1)^j R_{n-j+1} &= (z-q'')^{j-1} (z-q')^{j-2} f_j(z) \qquad (j \ge 2),
+\end{aligned}`)
+where #mi(`e_k`) and #mi(`f_j`) have degree at most 3. Fix #mi(`a_2, a_3, a_n, c_{n-1}`) and an #mi(`m`) with #mi(`4 \le m \le n-3`). Going from the left end to site #mi(`m`), each of #mi(`c_1, c_2, c_3`) is determined by one linear equation, and then each pair #mi(`(a_{k+1}, c_k)`) by two linear equations. Going from the right end to site #mi(`m+1`), the number #mi(`c_{n-2}`) and then the pairs #mi(`(a_k, c_k)`) are determined in the same way. By identity (1) with #mi(`k = m`), the polynomial #mi(`\chi_n`) vanishes on the curve if and only if #mi(`e_m f_{n-m} = c_m\, e_{m-1} f_{n-m-1}`). This holds for a suitable #mi(`c_m`) if #mi(`e_m`) is proportional to #mi(`f_{n-m-1}`) and #mi(`e_{m-1}`) to #mi(`f_{n-m}`). Since the term #mi(`z^{2k-1}`) is missing, the coefficient of #mi(`z^2`) in #mi(`e_k`) is #mi(`kq_1 + (k-3)q_4`) times the coefficient of #mi(`z^3`). For #mi(`f_j`) the same holds with the number #mi(`(j-1)q'' + (j-2)q'`). By the two conditions on the #mi(`q`)'s these numbers are equal for both pairs. So, if the constant terms are not zero, each proportionality amounts to two equations. Together these are four equations for the four numbers #mi(`a_2, a_3, a_n, c_{n-1}`).
+
+*The computation.* For each #mi(`n`) from 7 to 25 we fix #mi(`q_1`) and #mi(`q_4`). The Krawczyk test in ball arithmetic proves that the four equations have a solution near a given point. The same computation shows that at this solution all divisions are allowed, the constant terms are not zero, the #mi(`a_i`) are distinct and the #mi(`c_k`) are not zero. The script is `numerics/longer_chains.py`. For #mi(`n \ge 8`) no proper nonempty subset of #mi(`S`) has the average #mi(`(n+1)/2`), so #mi(`F`) is irreducible by Theorem 1. #h(1fr) $square$
+
+The method of Section 5 gives other examples for odd #mi(`n`), with the label #mi(`\{1, (n+3)/2, n-1\}`) and with rational entries. For #mi(`n = 9`) one can take
+#mitex(`\begin{aligned}
+a &= \left(0,\ -\tfrac{2637}{2000},\ -\tfrac{97929}{339334},\ \tfrac{90}{263},\ -\tfrac{279}{119},\ -9,\ -5,\ -3,\ 1\right), \\
+c &= \left(\tfrac{293}{2000},\ -\tfrac{1011933}{67866800},\ -\tfrac{4464943}{89244842},\ \tfrac{1758}{4471},\ -\tfrac{143}{119},\ -\tfrac{5}{6},\ -\tfrac{1}{2},\ 1\right).
+\end{aligned}`)
+Then #mi(`\chi_9`) has the factor #mi(`\lambda(\lambda-9)(\lambda-3) + w^2(2\lambda+3)`) with the label #mi(`\{1, 6, 8\}`). Here some #mi(`c_k`) are negative, so #mi(`B`) is not real. The script `numerics/rational_chains.py` checks this example, and similar ones for #mi(`n = 11`) and #mi(`n = 13`), in exact arithmetic. For #mi(`n \ge 9`) we have no certified example with all #mi(`c_k > 0`).
+
 = Formal verification
 
-The results are verified in Lean 4 with Mathlib, both v4.35.0. The main statements are:
+The results, except Propositions 7 and 8, are verified in Lean 4 with Mathlib, both v4.35.0. The main statements are:
 
 #block(fill: luma(246), inset: 9pt, radius: 3pt, width: 100%, breakable: false)[
   #set text(size: 8.4pt)
@@ -262,15 +291,15 @@ In `ℂ[X][X]` the outer variable is #mi(`\lambda`) and the inner one is #mi(`w`
   [Theorem 6], [`exists_irreducible_eight`, `not_conjecture73_eight`],
   table.hline(stroke: 0.7pt)))]
 
-The formal proof of (4) replaces the growth for #mi(`w \to \infty`) by an algebraic argument with #mi(`1/w`). Three parts of this note are not formalized: the family in Section 5, the numerical list of exchanges in Section 6, and Proposition 7.
+The formal proof of (4) replaces the growth for #mi(`w \to \infty`) by an algebraic argument with #mi(`1/w`). Not formalized are the family in Section 5, the list of exchanges in Section 6, Proposition 7 and Section 8.
 
 
 = Remarks
 
-+ We do not know if every set with the average #mi(`(n+1)/2`) is a label when #mi(`n \ge 9`).
-+ We do not show that the conjecture fails for every #mi(`n \ge 9`). Conjectures 7.6, 8.1 and 8.2 of @shapiro are not treated here.
++ We do not know if every set with the average #mi(`(n+1)/2`) is a label when #mi(`n \ge 9`). For larger #mi(`n`) a count of parameters suggests that the answer is no, but this is not a proof.
++ We do not show that the conjecture fails for every #mi(`n \ge 26`). The four equations of Section 8 have the same form for every #mi(`n`), but we have no proof that they always have a suitable solution. Conjectures 7.6, 8.1 and 8.2 of @shapiro are not treated here.
 + M. Faust @faust proves another conjecture from the first version of @shapiro: for #mi(`n \ge 4`) the reducible locus has codimension at least two.
-+ On 26 December 2026 we searched arXiv, Zenodo, GitHub and the web for an earlier answer to the conjecture and found none. We may have missed one.
++ On 26 December 2026 we searched arXiv, Zenodo, GitHub and the web for an earlier answer and found none. We may have missed one.
 + The mathematics and the code were developed with AI assistance.
 
 #set text(size: 9.2pt)
